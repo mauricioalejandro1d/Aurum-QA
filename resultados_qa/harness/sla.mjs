@@ -1,0 +1,56 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {join,relative} from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {setTimeout as wait} from 'node:timers/promises';
+import {Context,root,environment,C,save,CheckFailure} from './runtime.mjs';
+const statePath=join(root,'resultados_variantes.json');const state=JSON.parse(readFileSync(statePath,'utf8'));
+if(state.stopped_critical)throw new Error('Detención crítica vigente.');
+if(state.supplemental.some(x=>x.id==='SLA-DIAGNOSTICO')){console.info('Diagnóstico SLA ya registrado.');process.exit(0);}
+const c=new Context({id:'TC-051-DIAGNOSTICO',tc:'TC-051',n:1,priority:'P2',title:'Carga DT-10 en hardware disponible; conformidad formal bloqueada'});c.key=()=>randomUUID();
+const samples=[],writes=[];let failure,metrics,initialCounts,finalAudit,measurementStarted;
+const folder=join(root,'evidencias','TC-051');mkdirSync(folder,{recursive:true});
+const quantile=(a,p)=>a.length?[...a].sort((x,y)=>x-y)[Math.max(0,Math.ceil(a.length*p)-1)]:null;
+try{
+  await c.start();const gold=await c.rate('200.00');const silver=await c.rate('20.00',undefined,'PLATA_950');await c.clients();
+  for(let i=1;i<1000;i++){await c.ring({code:'LOAD-'+String(i).padStart(4,'0'),metal:i%2?'PLATA_950':'ORO_18K'});if(i%250===0)console.info('Dataset: '+(i+1)+' piezas');}
+  let count=c.sql('SELECT COUNT(*) AS n FROM operations')[0].n;
+  while(count<5000){await c.ok('/customers',{...C,name:'[ANON LOAD]',document:'QA-LOAD-'+count,email:'load'+count+'@example.test'});count++;if(count%1000===0)console.info('Dataset: '+count+' operaciones');}
+  initialCounts={rings:c.sql('SELECT COUNT(*) AS n FROM rings')[0].n,operations:count};c.eq(initialCounts,{rings:1000,operations:5000},'Dataset exacto inicial');
+  const pool=c.sql('SELECT id,data FROM rings ORDER BY created_at,id').map(x=>({id:x.id,metal:JSON.parse(x.data).metal}));const orderedPool=pool.map(x=>({...x}));let next=0;
+  for(let i=0;i<10;i++){const role=i<2?'ADMINISTRADOR':'VENDEDOR';const r=await c.call('/_qa/sessions',{actor:null,qa:true,body:{role,slot:i%2+1}});c.eq(r.status,201,'Sesión de carga');c.tokens['LOAD'+i]=r.data.token;}
+  save(join(folder,'preparacion.json'),{initial_counts:initialCounts,ring_pool:orderedPool,tariff_versions:{ORO_18K:gold.id,PLATA_950:silver.id},database:relative(process.cwd(),c.dbPath),http_setup:c.logs});c.logs=[];c.phase='exercise';
+  let fatal;
+  async function send(i,phase,start){
+    const write=i%10>=7,actor='LOAD'+i%10;let path,body,expected;
+    if(write){const ring=pool[next++];if(!ring)throw new Error('Dataset insuficiente para solicitudes no contendidas.');expected={ring_id:ring.id,customer_id:c.alias.C1.id,amount:ring.metal==='ORO_18K'?'1500.00':'600.00',version:ring.metal==='ORO_18K'?gold.id:silver.id};path='/sales';body={ring_id:ring.id,customer_id:expected.customer_id,amount:expected.amount,payment_reference:'SIM-LOAD-'+phase+'-'+i,expected_price:expected.amount,expected_tariff_version_id:expected.version};}
+    else{const ring=orderedPool[i%orderedPool.length];path=['/rings?limit=50','/customers?limit=50','/rings/'+ring.id+'/price','/history?ring_id='+ring.id][i%4];}
+    const launched=performance.now()-start;const r=await c.call(path,{actor,body,record:false,networkExpected:true});const sample={phase,index:i,launched_ms:launched,schedule_ms:i*200,method:write?'POST':'GET',route:write?'POST /sales':path.startsWith('/rings/')?'GET /rings/:id/price':path.startsWith('/history')?'GET /history':path.startsWith('/customers')?'GET /customers':'GET /rings',status:r.status,duration_ms:r.elapsed,request_id:r.headers['x-request-id'],operation_id:r.key,error:r.error};samples.push(sample);
+    if(write){writes.push({...expected,operation_id:r.key,status:r.status,phase});if(r.status===201){c.eq(r.data.final_price,expected.amount,'Precio correcto bajo carga','CRITICA');c.eq(r.data.amount,expected.amount,'Pago exacto bajo carga','CRITICA');c.eq(r.data.ring_id,expected.ring_id,'Pieza de intención bajo carga','CRITICA');c.eq(r.data.customer_id,expected.customer_id,'Titular bajo carga','CRITICA');}}
+  }
+  async function phase(name,seconds){
+    const start=performance.now(),pending=new Set();let lastProgress=0;
+    for(let i=0;i<seconds*5;i++){
+      if(fatal)throw fatal;const due=start+i*200;const remaining=due-performance.now();if(remaining>0)await wait(remaining);while(pending.size>=10)await Promise.race(pending);if(fatal)throw fatal;
+      const task=send(i,name,start).catch(e=>{fatal=e;}).finally(()=>pending.delete(task));pending.add(task);
+      const elapsed=performance.now()-start;if(elapsed-lastProgress>=30000){console.info(name+' '+Math.floor(elapsed/1000)+'s / '+seconds+'s; '+samples.filter(x=>x.phase===name).length+' muestras');lastProgress=elapsed;}
+    }
+    await Promise.all(pending);if(fatal)throw fatal;const rest=seconds*1000-(performance.now()-start);if(rest>0)await wait(rest);return performance.now()-start;
+  }
+  console.info('Calentamiento: 60 segundos, 5 req/s, 10 sesiones, mezcla 70/30');const warmMs=await phase('warmup',60);
+  measurementStarted=new Date().toISOString();console.info('Medición diagnóstica: 600 segundos, 3000 solicitudes');const measuredMs=await phase('measurement',600);
+  const measured=samples.filter(x=>x.phase==='measurement'),gets=measured.filter(x=>x.method==='GET'),posts=measured.filter(x=>x.method==='POST');
+  metrics={classification:'DIAGNOSTICO_EN_PERFIL_DISTINTO_NO_EQUIVALE_PASS_TC051',environment:{cpus:environment.cpus,ram_bytes:environment.ram_bytes,ssd:'NO_VERIFICADO; Get-PhysicalDisk denegó acceso CIM',node:process.version},reference:{cpus:4,ram_gb:8,storage:'SSD'},dataset:initialCounts,measurement_started:measurementStarted,warmup_duration_ms:warmMs,measurement_duration_ms:measuredMs,count:measured.length,get_count:gets.length,post_count:posts.length,used_sessions:10,p95_get_ms:quantile(gets.map(x=>x.duration_ms),.95),p95_post_ms:quantile(posts.map(x=>x.duration_ms),.95),p99_global_ms:quantile(measured.map(x=>x.duration_ms),.99),http_5xx:measured.filter(x=>x.status>=500).length,network_errors:measured.filter(x=>x.status===null).length,http_4xx:measured.filter(x=>x.status>=400&&x.status<500).length,by_route:Object.fromEntries([...new Set(measured.map(x=>x.route))].map(route=>{const a=measured.filter(x=>x.route===route);return [route,{count:a.length,p95_ms:quantile(a.map(x=>x.duration_ms),.95),p99_ms:quantile(a.map(x=>x.duration_ms),.99)}];}))};
+  metrics.http_5xx_percent=metrics.http_5xx/measured.length*100;metrics.observed_vs_targets={p95_GET:metrics.p95_get_ms<=500,p95_POST:metrics.p95_post_ms<=1000,p99:metrics.p99_global_ms<=2000,http_5xx:metrics.http_5xx_percent<=1};
+  c.eq([measured.length,gets.length,posts.length],[3000,2100,900],'Volumen y mezcla exactos');
+  const statuses=new Map(c.sql('SELECT id,status FROM operations').map(o=>[o.id,o.status]));const confirmedWrites=writes.filter(w=>statuses.get(w.operation_id)==='SUCCEEDED');const payments=c.sql('SELECT data FROM ledger').map(x=>JSON.parse(x.data));const sales=c.sql('SELECT ring_id,data FROM sales').map(x=>({...x,data:JSON.parse(x.data)}));const committed=c.sql("SELECT COUNT(*) AS n FROM operations WHERE status='SUCCEEDED'")[0].n;
+  finalAudit={sales:sales.length,payments:payments.length,operations_succeeded:committed,rings_sold:c.sql("SELECT COUNT(*) AS n FROM rings WHERE status='VENDIDA'")[0].n,rings_available:c.sql("SELECT COUNT(*) AS n FROM rings WHERE status='DISPONIBLE'")[0].n,foreign_key_violations:c.sql('PRAGMA foreign_key_check'),duplicate_sales:c.sql('SELECT ring_id,COUNT(*) AS n FROM sales GROUP BY ring_id HAVING COUNT(*)>1'),duplicate_payment_operations:c.sql("SELECT json_extract(data,'$.operation_id') AS id,COUNT(*) AS n FROM ledger GROUP BY id HAVING COUNT(*)>1"),expected_total_cents:confirmedWrites.reduce((s,w)=>s+BigInt(w.amount.replace('.','')),0n).toString(),actual_total_cents:payments.reduce((s,w)=>s+BigInt(w.amount.replace('.','')),0n).toString()};
+  c.eq([finalAudit.sales,finalAudit.payments,finalAudit.rings_sold],[confirmedWrites.length,confirmedWrites.length,confirmedWrites.length],'Confirmaciones distintas bajo carga','CRITICA');c.eq(finalAudit.rings_available,1000-confirmedWrites.length,'Piezas sin confirmación siguen disponibles','CRITICA');c.eq(finalAudit.expected_total_cents,finalAudit.actual_total_cents,'Conciliación monetaria bajo carga','CRITICA');c.eq(finalAudit.foreign_key_violations,[],'Sin huérfanos','CRITICA');c.eq(finalAudit.duplicate_sales,[],'Sin doble adjudicación','CRITICA');c.eq(finalAudit.duplicate_payment_operations,[],'Sin cobro duplicado','CRITICA');c.eq(committed,5000+confirmedWrites.length,'Resultados terminales atómicos bajo carga','CRITICA');
+  for(const w of writes){const pay=payments.filter(p=>p.operation_id===w.operation_id);c.eq(pay.length,statuses.get(w.operation_id)==='SUCCEEDED'?1:0,'Un efecto por confirmación; cero si no confirmó','CRITICA');if(w.status===201)c.eq(statuses.get(w.operation_id),'SUCCEEDED','Éxito HTTP implica confirmación atómica','CRITICA');if(pay.length)c.eq(pay[0].amount,w.amount,'Importe de cada intención de carga','CRITICA');}
+}catch(e){failure=e;console.error('Carga interrumpida: '+e.message);}
+finally{
+  await c.stop();save(join(folder,'metricas_diagnosticas.json'),{status:failure?'INTERRUMPIDO':'COMPLETADO',metrics,audit:finalAudit,failure:failure?{message:failure.message,expected:failure.expected,actual:failure.actual,severity:failure.severity}:undefined,checks:c.assertions,database:relative(process.cwd(),c.dbPath)});save(join(folder,'muestras.json'),samples);save(join(folder,'intenciones_y_conciliacion.json'),{writes,audit:finalAudit});
+  const csv=['phase,index,method,route,status,duration_ms,launched_ms,schedule_ms,request_id,operation_id',...samples.map(s=>[s.phase,s.index,s.method,s.route,s.status??'',s.duration_ms,s.launched_ms,s.schedule_ms,s.request_id??'',s.operation_id??''].join(','))].join('\n');writeFileSync(join(folder,'muestras.csv'),csv);
+  const result=state.results.find(x=>x.tc==='TC-051');result.status='BLOCKED';result.reason='Perfil DT-10 no disponible: equipo 8 CPU lógicas / 15.89 GiB; SSD sin verificar. Diagnóstico separado no acredita el criterio formal.';result.observed=failure?'Diagnóstico interrumpido: '+failure.message:'Diagnóstico real completado en hardware disponible; ver percentiles y conciliación. TC-051 continúa BLOCKED por perfil.';result.duration_ms=performance.now()-c.started;result.evidence=['evidencias/TC-051/metricas_diagnosticas.json'];state.supplemental.push({id:'SLA-DIAGNOSTICO',status:failure?'FAILED':'PASSED',observed:failure?.message||'60 s de calentamiento + 600 s medidos; 3000 muestras 70/30 en hardware disponible; no constituye PASS formal de TC-051.',evidence:'evidencias/TC-051/metricas_diagnosticas.json',duration_ms:result.duration_ms});
+  if(failure){state.defects.push({id:'AUR-SLA-001',severity:failure.severity||'ALTA',variant:'TC-051-DIAGNOSTICO',title:failure.message,actual:failure.actual,expected:failure.expected,evidence:'evidencias/TC-051/metricas_diagnosticas.json'});if(failure.severity==='CRITICA')state.stopped_critical=true;}
+  save(statePath,state);console.info(JSON.stringify({formal_status:'BLOCKED',diagnostic:failure?'INTERRUMPIDO':'COMPLETADO',metrics,audit:finalAudit}));
+}

@@ -1,0 +1,1534 @@
+{
+  "case": {
+    "id": "TC-073-V07",
+    "tc": "TC-073",
+    "n": 7,
+    "priority": "P2",
+    "title": "Paginación, filtros y valores por defecto",
+    "trace": "Todas; RF-01/03/05/07/10/12; RNF-06; DT-07/08",
+    "source": "R2-07; D.3 V01..V52",
+    "example": null,
+    "field": "/rings offset",
+    "value": "0",
+    "expected": "200; 50 items, total 120"
+  },
+  "round": 1,
+  "db": ".local\\qa_campaign\\2026-12-22T18-56-39-161Z\\TC-073-V07-R01.sqlite",
+  "url": "http://127.0.0.1:62564",
+  "duration_ms": 500.9560999999958,
+  "requests": [
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "ADMINISTRADOR",
+          "slot": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:23 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "d64efce7-bcd2-49a6-be56-cb77b7fbef73"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-admin-1",
+          "role": "ADMINISTRADOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 8.231299999999464
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "ADMINISTRADOR",
+          "slot": 2
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:23 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "fe9cf279-8dd2-4782-81ec-c034491307d5"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-admin-2",
+          "role": "ADMINISTRADOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 6.670399999995425
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "VENDEDOR",
+          "slot": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:23 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "4f1791d4-54d8-44cd-871b-6fb5016fb0db"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-seller-1",
+          "role": "VENDEDOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 3.1577000000033877
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "VENDEDOR",
+          "slot": 2
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:23 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "c10e2332-5fcf-4dcf-af19-e0118b7fbad9"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-seller-2",
+          "role": "VENDEDOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 3.3659000000043306
+    },
+    {
+      "phase": "exercise",
+      "method": "GET",
+      "path": "/rings?offset=0",
+      "actor": "VEN1",
+      "request": {
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:23 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "3d4ca707-cb83-428f-99a5-3ffe2c76ee75"
+        },
+        "body": {
+          "items": [
+            {
+              "id": "0451f772-cdc1-4799-9d1c-d90c3fa1ab27",
+              "operation_id": "50000000-0000-4000-8000-073001066001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-066",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "04f65798-ad49-494e-b2ad-4cb1d88d26bb",
+              "operation_id": "50000000-0000-4000-8000-073001047001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-047",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "07a01dde-6110-4cf8-8fcd-dad3df0946b7",
+              "operation_id": "50000000-0000-4000-8000-073001093001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-093",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "0cefb6f2-f072-4a19-abe6-3e6ff66eabbe",
+              "operation_id": "50000000-0000-4000-8000-073001098001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-098",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "0cf5b6bb-5845-4773-968e-cffadff00c7f",
+              "operation_id": "50000000-0000-4000-8000-073001085001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-085",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "0edd60a7-f047-48e4-ba5e-06a9807869fe",
+              "operation_id": "50000000-0000-4000-8000-073001078001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-078",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "12cb24ad-f257-4a93-bfa3-c55b33a2bcca",
+              "operation_id": "50000000-0000-4000-8000-073001079001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-079",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "16775a20-d891-4a10-a8ac-122ad2f1d405",
+              "operation_id": "50000000-0000-4000-8000-073001005001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-005",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "1982b843-4936-4942-8cbc-7b45ae16ccd7",
+              "operation_id": "50000000-0000-4000-8000-073001035001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-035",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "1c496b58-4f36-43e4-896e-237dd305e831",
+              "operation_id": "50000000-0000-4000-8000-073001096001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-096",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "2092123d-6b5d-4f5a-b6b3-65c546e0cf10",
+              "operation_id": "50000000-0000-4000-8000-073001021001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-021",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "221eec26-7cbe-40a5-bd84-dbfd6e648fe9",
+              "operation_id": "50000000-0000-4000-8000-073001043001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-043",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "2253b1c8-c8f4-43f0-bb47-113e57519a94",
+              "operation_id": "50000000-0000-4000-8000-073001049001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-049",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "239acfa2-9e77-4610-a95a-a7d0e1126ae9",
+              "operation_id": "50000000-0000-4000-8000-073001102001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-102",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "24d2d1b6-2163-41c0-8462-a48e84bbc072",
+              "operation_id": "50000000-0000-4000-8000-073001011001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-011",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "278e3a31-9641-42e3-a1e5-04e0e7c17547",
+              "operation_id": "50000000-0000-4000-8000-073001091001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-091",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "2a077cd9-be88-4165-a80d-5c23fb21408e",
+              "operation_id": "50000000-0000-4000-8000-073001113001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-113",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "2a6b55cd-9ac4-473e-9682-74f90db90ec4",
+              "operation_id": "50000000-0000-4000-8000-073001103001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-103",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "2df7025a-225c-4898-9fe0-d1e85f57e948",
+              "operation_id": "50000000-0000-4000-8000-073001020001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-020",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "2e1e811e-32fd-4e26-b428-86884f44da50",
+              "operation_id": "50000000-0000-4000-8000-073001039001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-039",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "2e7543c4-d2d3-4900-ae79-cc17d545ca4a",
+              "operation_id": "50000000-0000-4000-8000-073001070001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-070",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "33630d7b-593f-4e97-995d-3e37dc2a8ac0",
+              "operation_id": "50000000-0000-4000-8000-073001090001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-090",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "3457f1da-d4d4-46a4-9989-29012e0572a4",
+              "operation_id": "50000000-0000-4000-8000-073001010001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-010",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "35822bc5-d4ce-464c-9014-66acc82b5baf",
+              "operation_id": "50000000-0000-4000-8000-073001052001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-052",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "38a8f15e-3a00-4d55-8b0d-dabc44499247",
+              "operation_id": "50000000-0000-4000-8000-073001027001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-027",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "3a4c84de-03c4-4c08-a08e-71f14a6652a4",
+              "operation_id": "50000000-0000-4000-8000-073001110001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-110",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "3cf0f6ee-7d55-41eb-89f4-57a202d4d7a0",
+              "operation_id": "50000000-0000-4000-8000-073001080001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-080",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "3d243c4e-a25f-410c-9ad5-ad4abee28a40",
+              "operation_id": "50000000-0000-4000-8000-073001061001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-061",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "3e26c86a-ffe6-4dae-b5aa-884f0add951f",
+              "operation_id": "50000000-0000-4000-8000-073001009001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-009",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "4175316f-0394-40dc-9a81-ba18ab0d4e1c",
+              "operation_id": "50000000-0000-4000-8000-073001069001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-069",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "4316b049-564e-4c44-a6eb-c78a3c877b58",
+              "operation_id": "50000000-0000-4000-8000-073001117001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-117",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "479ecddc-3e05-4f29-84e2-381981c1b924",
+              "operation_id": "50000000-0000-4000-8000-073001015001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-015",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "48efe7e6-1dae-4cdf-8713-01e7c6e98259",
+              "operation_id": "50000000-0000-4000-8000-073001026001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-026",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "49cd866f-b67f-4c0d-97a1-8ac5a51620b0",
+              "operation_id": "50000000-0000-4000-8000-073001004001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-004",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "4af3e64f-f7e4-4557-a8a8-45afe3991b96",
+              "operation_id": "50000000-0000-4000-8000-073001101001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-101",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "4bdb7142-dfc6-4663-a984-a06932fef0bc",
+              "operation_id": "50000000-0000-4000-8000-073001018001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-018",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "4c46dc03-d590-4ff1-b2ad-692776a0cf53",
+              "operation_id": "50000000-0000-4000-8000-073001003001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-003",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "4ea3354a-4cde-4de6-ba46-d16ed13bbec1",
+              "operation_id": "50000000-0000-4000-8000-073001087001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-087",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "58077d6c-dd21-4d7d-b2c5-04317b583157",
+              "operation_id": "50000000-0000-4000-8000-073001083001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-083",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "5d79f2ee-d3bb-401c-b04c-ffd07888323a",
+              "operation_id": "50000000-0000-4000-8000-073001114001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-114",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "5e8458f8-95e5-4c13-90da-182ecda353a1",
+              "operation_id": "50000000-0000-4000-8000-073001084001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-084",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "6134d03a-bc7a-44cf-84fc-6352726ecc6a",
+              "operation_id": "50000000-0000-4000-8000-073001089001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-089",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "64638024-c831-4c80-ad91-2b91e49f3dc9",
+              "operation_id": "50000000-0000-4000-8000-073001037001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-037",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "68004ae1-fe53-4f61-bfcd-3b3ba7be9034",
+              "operation_id": "50000000-0000-4000-8000-073001107001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-107",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "68c083d4-a54b-4644-aaee-5d7205c1412a",
+              "operation_id": "50000000-0000-4000-8000-073001038001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-038",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "6b18b9bb-f5bc-470d-b5cc-0e7d6f0cefe2",
+              "operation_id": "50000000-0000-4000-8000-073001006001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-006",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "6d39b19f-a45e-4404-9639-1be92434c959",
+              "operation_id": "50000000-0000-4000-8000-073001077001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-077",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "70d079f9-68d9-4c79-95e3-4b875b403d63",
+              "operation_id": "50000000-0000-4000-8000-073001097001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-097",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "74416c4b-d42c-41c9-ba9d-d498c506f5fa",
+              "operation_id": "50000000-0000-4000-8000-073001001001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-001",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            {
+              "id": "7615d96c-637b-4c18-b8c5-5817af42f594",
+              "operation_id": "50000000-0000-4000-8000-073001056001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "P-056",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            }
+          ],
+          "limit": 50,
+          "offset": 0,
+          "total": 120,
+          "as_of": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 4.968300000000454
+    },
+    {
+      "type": "fixture-order",
+      "kind": "rings",
+      "source": ".local\\qa_campaign\\fixtures-2026-12-22T18-43-37-859Z\\rings.json",
+      "before": {
+        "rings": 120,
+        "customers": 0,
+        "tariffs": 0,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 120,
+        "operations": 119
+      },
+      "after": {
+        "rings": 120,
+        "customers": 0,
+        "tariffs": 0,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 120,
+        "operations": 119
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "label": "HTTP de paginación/filtro",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Total estático",
+      "passed": true,
+      "actual": 120,
+      "expected": 120,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Limit aplicado/default",
+      "passed": true,
+      "actual": 50,
+      "expected": 50,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Offset aplicado/default",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Orden y contenido de página",
+      "passed": true,
+      "actual": [
+        "0451f772-cdc1-4799-9d1c-d90c3fa1ab27",
+        "04f65798-ad49-494e-b2ad-4cb1d88d26bb",
+        "07a01dde-6110-4cf8-8fcd-dad3df0946b7",
+        "0cefb6f2-f072-4a19-abe6-3e6ff66eabbe",
+        "0cf5b6bb-5845-4773-968e-cffadff00c7f",
+        "0edd60a7-f047-48e4-ba5e-06a9807869fe",
+        "12cb24ad-f257-4a93-bfa3-c55b33a2bcca",
+        "16775a20-d891-4a10-a8ac-122ad2f1d405",
+        "1982b843-4936-4942-8cbc-7b45ae16ccd7",
+        "1c496b58-4f36-43e4-896e-237dd305e831",
+        "2092123d-6b5d-4f5a-b6b3-65c546e0cf10",
+        "221eec26-7cbe-40a5-bd84-dbfd6e648fe9",
+        "2253b1c8-c8f4-43f0-bb47-113e57519a94",
+        "239acfa2-9e77-4610-a95a-a7d0e1126ae9",
+        "24d2d1b6-2163-41c0-8462-a48e84bbc072",
+        "278e3a31-9641-42e3-a1e5-04e0e7c17547",
+        "2a077cd9-be88-4165-a80d-5c23fb21408e",
+        "2a6b55cd-9ac4-473e-9682-74f90db90ec4",
+        "2df7025a-225c-4898-9fe0-d1e85f57e948",
+        "2e1e811e-32fd-4e26-b428-86884f44da50",
+        "2e7543c4-d2d3-4900-ae79-cc17d545ca4a",
+        "33630d7b-593f-4e97-995d-3e37dc2a8ac0",
+        "3457f1da-d4d4-46a4-9989-29012e0572a4",
+        "35822bc5-d4ce-464c-9014-66acc82b5baf",
+        "38a8f15e-3a00-4d55-8b0d-dabc44499247",
+        "3a4c84de-03c4-4c08-a08e-71f14a6652a4",
+        "3cf0f6ee-7d55-41eb-89f4-57a202d4d7a0",
+        "3d243c4e-a25f-410c-9ad5-ad4abee28a40",
+        "3e26c86a-ffe6-4dae-b5aa-884f0add951f",
+        "4175316f-0394-40dc-9a81-ba18ab0d4e1c",
+        "4316b049-564e-4c44-a6eb-c78a3c877b58",
+        "479ecddc-3e05-4f29-84e2-381981c1b924",
+        "48efe7e6-1dae-4cdf-8713-01e7c6e98259",
+        "49cd866f-b67f-4c0d-97a1-8ac5a51620b0",
+        "4af3e64f-f7e4-4557-a8a8-45afe3991b96",
+        "4bdb7142-dfc6-4663-a984-a06932fef0bc",
+        "4c46dc03-d590-4ff1-b2ad-692776a0cf53",
+        "4ea3354a-4cde-4de6-ba46-d16ed13bbec1",
+        "58077d6c-dd21-4d7d-b2c5-04317b583157",
+        "5d79f2ee-d3bb-401c-b04c-ffd07888323a",
+        "5e8458f8-95e5-4c13-90da-182ecda353a1",
+        "6134d03a-bc7a-44cf-84fc-6352726ecc6a",
+        "64638024-c831-4c80-ad91-2b91e49f3dc9",
+        "68004ae1-fe53-4f61-bfcd-3b3ba7be9034",
+        "68c083d4-a54b-4644-aaee-5d7205c1412a",
+        "6b18b9bb-f5bc-470d-b5cc-0e7d6f0cefe2",
+        "6d39b19f-a45e-4404-9639-1be92434c959",
+        "70d079f9-68d9-4c79-95e3-4b875b403d63",
+        "74416c4b-d42c-41c9-ba9d-d498c506f5fa",
+        "7615d96c-637b-4c18-b8c5-5817af42f594"
+      ],
+      "expected": [
+        "0451f772-cdc1-4799-9d1c-d90c3fa1ab27",
+        "04f65798-ad49-494e-b2ad-4cb1d88d26bb",
+        "07a01dde-6110-4cf8-8fcd-dad3df0946b7",
+        "0cefb6f2-f072-4a19-abe6-3e6ff66eabbe",
+        "0cf5b6bb-5845-4773-968e-cffadff00c7f",
+        "0edd60a7-f047-48e4-ba5e-06a9807869fe",
+        "12cb24ad-f257-4a93-bfa3-c55b33a2bcca",
+        "16775a20-d891-4a10-a8ac-122ad2f1d405",
+        "1982b843-4936-4942-8cbc-7b45ae16ccd7",
+        "1c496b58-4f36-43e4-896e-237dd305e831",
+        "2092123d-6b5d-4f5a-b6b3-65c546e0cf10",
+        "221eec26-7cbe-40a5-bd84-dbfd6e648fe9",
+        "2253b1c8-c8f4-43f0-bb47-113e57519a94",
+        "239acfa2-9e77-4610-a95a-a7d0e1126ae9",
+        "24d2d1b6-2163-41c0-8462-a48e84bbc072",
+        "278e3a31-9641-42e3-a1e5-04e0e7c17547",
+        "2a077cd9-be88-4165-a80d-5c23fb21408e",
+        "2a6b55cd-9ac4-473e-9682-74f90db90ec4",
+        "2df7025a-225c-4898-9fe0-d1e85f57e948",
+        "2e1e811e-32fd-4e26-b428-86884f44da50",
+        "2e7543c4-d2d3-4900-ae79-cc17d545ca4a",
+        "33630d7b-593f-4e97-995d-3e37dc2a8ac0",
+        "3457f1da-d4d4-46a4-9989-29012e0572a4",
+        "35822bc5-d4ce-464c-9014-66acc82b5baf",
+        "38a8f15e-3a00-4d55-8b0d-dabc44499247",
+        "3a4c84de-03c4-4c08-a08e-71f14a6652a4",
+        "3cf0f6ee-7d55-41eb-89f4-57a202d4d7a0",
+        "3d243c4e-a25f-410c-9ad5-ad4abee28a40",
+        "3e26c86a-ffe6-4dae-b5aa-884f0add951f",
+        "4175316f-0394-40dc-9a81-ba18ab0d4e1c",
+        "4316b049-564e-4c44-a6eb-c78a3c877b58",
+        "479ecddc-3e05-4f29-84e2-381981c1b924",
+        "48efe7e6-1dae-4cdf-8713-01e7c6e98259",
+        "49cd866f-b67f-4c0d-97a1-8ac5a51620b0",
+        "4af3e64f-f7e4-4557-a8a8-45afe3991b96",
+        "4bdb7142-dfc6-4663-a984-a06932fef0bc",
+        "4c46dc03-d590-4ff1-b2ad-692776a0cf53",
+        "4ea3354a-4cde-4de6-ba46-d16ed13bbec1",
+        "58077d6c-dd21-4d7d-b2c5-04317b583157",
+        "5d79f2ee-d3bb-401c-b04c-ffd07888323a",
+        "5e8458f8-95e5-4c13-90da-182ecda353a1",
+        "6134d03a-bc7a-44cf-84fc-6352726ecc6a",
+        "64638024-c831-4c80-ad91-2b91e49f3dc9",
+        "68004ae1-fe53-4f61-bfcd-3b3ba7be9034",
+        "68c083d4-a54b-4644-aaee-5d7205c1412a",
+        "6b18b9bb-f5bc-470d-b5cc-0e7d6f0cefe2",
+        "6d39b19f-a45e-4404-9639-1be92434c959",
+        "70d079f9-68d9-4c79-95e3-4b875b403d63",
+        "74416c4b-d42c-41c9-ba9d-d498c506f5fa",
+        "7615d96c-637b-4c18-b8c5-5817af42f594"
+      ],
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "as_of presente",
+      "passed": true,
+      "actual": "2026-12-21T10:00:00.000-05:00",
+      "expected": "RFC3339",
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "GET no modifica persistencia",
+      "passed": true,
+      "actual": {
+        "rings": 120,
+        "customers": 0,
+        "tariffs": 0,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 120,
+        "operations": 119
+      },
+      "expected": {
+        "rings": 120,
+        "customers": 0,
+        "tariffs": 0,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 120,
+        "operations": 119
+      },
+      "severity_if_failed": "ALTA"
+    }
+  ],
+  "snapshots": [],
+  "server_log": "(node:4444) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nAurum local: http://127.0.0.1:62564 · QA habilitado\n",
+  "status": "PASSED"
+}

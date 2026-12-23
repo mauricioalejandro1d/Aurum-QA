@@ -1,0 +1,1034 @@
+{
+  "case": {
+    "id": "TC-073-V14",
+    "tc": "TC-073",
+    "n": 14,
+    "priority": "P2",
+    "title": "Paginación, filtros y valores por defecto",
+    "trace": "Todas; RF-01/03/05/07/10/12; RNF-06; DT-07/08",
+    "source": "R2-07; D.3 V01..V52",
+    "example": null,
+    "field": "/tariff-versions limit",
+    "value": "omitido",
+    "expected": "200; 50 items y total 120"
+  },
+  "round": 1,
+  "db": ".local\\qa_campaign\\2026-12-22T18-56-39-161Z\\TC-073-V14-R01.sqlite",
+  "url": "http://127.0.0.1:62725",
+  "duration_ms": 448.44230000000243,
+  "requests": [
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "ADMINISTRADOR",
+          "slot": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:27 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "6642c4fc-154d-4763-a508-48afab43deab"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-admin-1",
+          "role": "ADMINISTRADOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 7.213499999998021
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "ADMINISTRADOR",
+          "slot": 2
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:27 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "874b5c2a-2505-4ab0-a29b-3b79c4f304e8"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-admin-2",
+          "role": "ADMINISTRADOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 2.5411000000021886
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "VENDEDOR",
+          "slot": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:27 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "6c12b2e2-a781-406e-8556-4ba759cbfecf"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-seller-1",
+          "role": "VENDEDOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 4.691500000000815
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "VENDEDOR",
+          "slot": 2
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:27 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "16e9fa33-6b88-4e14-a1ef-62751a95af12"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-seller-2",
+          "role": "VENDEDOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 2.942799999997078
+    },
+    {
+      "phase": "exercise",
+      "method": "GET",
+      "path": "/tariff-versions",
+      "actor": "VEN1",
+      "request": {
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:27 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "dde7729b-ae62-49f2-8fce-a672004bc4f8"
+        },
+        "body": {
+          "items": [
+            {
+              "id": "baf43b34-7e3f-40c7-a6fe-bd36adbc116e",
+              "operation_id": "50000000-0000-4000-8000-073001001001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 1,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "497afce0-2ab5-4b2c-af87-a7864d8a9787",
+              "operation_id": "50000000-0000-4000-8000-073001002001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 2,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "68d1bf2f-8dfc-4fa7-8531-c0780c703be0",
+              "operation_id": "50000000-0000-4000-8000-073001003001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 3,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "171ec9ea-b2f8-457e-b637-aff5179315de",
+              "operation_id": "50000000-0000-4000-8000-073001004001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 4,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "b019d943-55d5-4070-9448-a9a8257a3a98",
+              "operation_id": "50000000-0000-4000-8000-073001005001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 5,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "194deb26-32ec-444e-89e9-3332db047183",
+              "operation_id": "50000000-0000-4000-8000-073001006001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 6,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "eb144e3f-03fe-49b6-811b-515a43c4917d",
+              "operation_id": "50000000-0000-4000-8000-073001007001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 7,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "aa13ef03-92e7-4101-b85d-c6e6e1d4717c",
+              "operation_id": "50000000-0000-4000-8000-073001008001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 8,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "af77f746-ed92-493e-a496-2af78de48cda",
+              "operation_id": "50000000-0000-4000-8000-073001009001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 9,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "a542bbcc-b656-496d-9d4b-d7f689aff7b7",
+              "operation_id": "50000000-0000-4000-8000-073001010001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 10,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "85ad3c13-e22d-4beb-b88f-27ba08f239bd",
+              "operation_id": "50000000-0000-4000-8000-073001011001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 11,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "3337e8d6-4fe8-4441-ae41-0c5c4891002b",
+              "operation_id": "50000000-0000-4000-8000-073001012001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 12,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "d86a8273-7360-4f81-b09a-117b39cf988e",
+              "operation_id": "50000000-0000-4000-8000-073001013001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 13,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "68d57458-52e5-4f82-95f7-332bb1826418",
+              "operation_id": "50000000-0000-4000-8000-073001014001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 14,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "201c6f44-e1f5-46d2-84ac-4ec02b3bac98",
+              "operation_id": "50000000-0000-4000-8000-073001015001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 15,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "4a586d4e-3349-4c9d-8d41-4c660b17a92c",
+              "operation_id": "50000000-0000-4000-8000-073001016001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 16,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "d6dd5aa3-7848-4839-8512-52fc14d23dfa",
+              "operation_id": "50000000-0000-4000-8000-073001017001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 17,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "46b6d16c-894a-4190-9d2f-61ef69434afe",
+              "operation_id": "50000000-0000-4000-8000-073001018001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 18,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "29f9aa3a-1c36-413e-9438-4aea6c89fca5",
+              "operation_id": "50000000-0000-4000-8000-073001019001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 19,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "99a2d929-4763-417f-a58c-f7f9237b0de1",
+              "operation_id": "50000000-0000-4000-8000-073001020001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 20,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "c0887275-2d0f-4eb2-8a12-40123cd470ff",
+              "operation_id": "50000000-0000-4000-8000-073001021001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 21,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "a62ad502-d6ac-4c86-9d1d-cf6f6d367e4d",
+              "operation_id": "50000000-0000-4000-8000-073001022001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 22,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "0d2c4f61-4f83-41c9-9eb5-475175953a7a",
+              "operation_id": "50000000-0000-4000-8000-073001023001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 23,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "1ffbde1c-5b14-4223-9ee1-7e9b16b1c2fd",
+              "operation_id": "50000000-0000-4000-8000-073001024001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 24,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "f8f3ed3e-5686-4212-8a0d-ddcddc9ebd67",
+              "operation_id": "50000000-0000-4000-8000-073001025001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 25,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "ea3f0c5f-2a0f-4fbc-a75e-264e99fb2391",
+              "operation_id": "50000000-0000-4000-8000-073001026001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 26,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "d6c9adb6-c36b-4471-acdb-c8d83964a707",
+              "operation_id": "50000000-0000-4000-8000-073001027001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 27,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "7215e0db-7a08-408e-95c4-c318f5f3df52",
+              "operation_id": "50000000-0000-4000-8000-073001028001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 28,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "e260884b-ed04-4032-94da-bfc33324cf33",
+              "operation_id": "50000000-0000-4000-8000-073001029001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 29,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "3f01048d-f283-494a-b3bf-ff9c8b6ce6a9",
+              "operation_id": "50000000-0000-4000-8000-073001030001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 30,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "153df192-6b14-4f46-8375-859407a316e3",
+              "operation_id": "50000000-0000-4000-8000-073001031001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 31,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "438d7803-93e0-465d-a0ca-2fdf492cf089",
+              "operation_id": "50000000-0000-4000-8000-073001032001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 32,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "a04c1409-59bb-4ad0-9e54-7c8b0f66d78a",
+              "operation_id": "50000000-0000-4000-8000-073001033001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 33,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "447510b5-6bd6-4e11-8dc0-032283b4ed40",
+              "operation_id": "50000000-0000-4000-8000-073001034001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 34,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "38fdb7ca-f8ff-40c3-91ca-d76176ff0e2c",
+              "operation_id": "50000000-0000-4000-8000-073001035001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 35,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "95833b9a-7fc9-48f0-babb-1c5ee8ade50b",
+              "operation_id": "50000000-0000-4000-8000-073001036001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 36,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "35d19b3c-c7eb-4718-aa22-48e2f4b5c496",
+              "operation_id": "50000000-0000-4000-8000-073001037001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 37,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "5261d899-0f9f-4e39-89d9-feed1d3a0410",
+              "operation_id": "50000000-0000-4000-8000-073001038001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 38,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "b16ba5c5-6c1e-4e22-afae-4799b14d93b9",
+              "operation_id": "50000000-0000-4000-8000-073001039001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 39,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "6cd270e1-3fde-46fc-881b-879d6910077b",
+              "operation_id": "50000000-0000-4000-8000-073001040001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 40,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "fcf01707-5b9d-4ad4-8e75-df93349283fe",
+              "operation_id": "50000000-0000-4000-8000-073001041001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 41,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "ca60c825-c9df-4d13-8f81-5efdbacbf7d3",
+              "operation_id": "50000000-0000-4000-8000-073001042001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 42,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "8ca1fe78-6fd6-4465-92e6-3c3c38b7c8ad",
+              "operation_id": "50000000-0000-4000-8000-073001043001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 43,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "014c035d-8874-4926-a902-c696ec7a7034",
+              "operation_id": "50000000-0000-4000-8000-073001044001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 44,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "c46fda63-efd1-451a-a41d-f2066d734631",
+              "operation_id": "50000000-0000-4000-8000-073001045001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 45,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "c440e324-8df3-4327-a1fd-608674165c90",
+              "operation_id": "50000000-0000-4000-8000-073001046001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 46,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "38cecea3-0fa8-4e17-b258-915d4669cbca",
+              "operation_id": "50000000-0000-4000-8000-073001047001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 47,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "3b4b5d45-9f65-4436-a433-6223310cf68a",
+              "operation_id": "50000000-0000-4000-8000-073001048001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 48,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "039f7956-e827-4796-b189-b316f25cd3b5",
+              "operation_id": "50000000-0000-4000-8000-073001049001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 49,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            {
+              "id": "98ba26dd-6353-4b8a-9cb6-9c711d119f57",
+              "operation_id": "50000000-0000-4000-8000-073001050001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 50,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            }
+          ],
+          "limit": 50,
+          "offset": 0,
+          "total": 120,
+          "as_of": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 3.5617999999958556
+    },
+    {
+      "type": "fixture-order",
+      "kind": "tariffs",
+      "source": ".local\\qa_campaign\\fixtures-2026-12-22T18-43-37-859Z\\tariffs.json",
+      "before": {
+        "rings": 1,
+        "customers": 0,
+        "tariffs": 120,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 121,
+        "operations": 120
+      },
+      "after": {
+        "rings": 1,
+        "customers": 0,
+        "tariffs": 120,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 121,
+        "operations": 120
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "label": "HTTP de paginación/filtro",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Total estático",
+      "passed": true,
+      "actual": 120,
+      "expected": 120,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Limit aplicado/default",
+      "passed": true,
+      "actual": 50,
+      "expected": 50,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Offset aplicado/default",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Orden y contenido de página",
+      "passed": true,
+      "actual": [
+        "baf43b34-7e3f-40c7-a6fe-bd36adbc116e",
+        "497afce0-2ab5-4b2c-af87-a7864d8a9787",
+        "68d1bf2f-8dfc-4fa7-8531-c0780c703be0",
+        "171ec9ea-b2f8-457e-b637-aff5179315de",
+        "b019d943-55d5-4070-9448-a9a8257a3a98",
+        "194deb26-32ec-444e-89e9-3332db047183",
+        "eb144e3f-03fe-49b6-811b-515a43c4917d",
+        "aa13ef03-92e7-4101-b85d-c6e6e1d4717c",
+        "af77f746-ed92-493e-a496-2af78de48cda",
+        "a542bbcc-b656-496d-9d4b-d7f689aff7b7",
+        "85ad3c13-e22d-4beb-b88f-27ba08f239bd",
+        "3337e8d6-4fe8-4441-ae41-0c5c4891002b",
+        "d86a8273-7360-4f81-b09a-117b39cf988e",
+        "68d57458-52e5-4f82-95f7-332bb1826418",
+        "201c6f44-e1f5-46d2-84ac-4ec02b3bac98",
+        "4a586d4e-3349-4c9d-8d41-4c660b17a92c",
+        "d6dd5aa3-7848-4839-8512-52fc14d23dfa",
+        "46b6d16c-894a-4190-9d2f-61ef69434afe",
+        "29f9aa3a-1c36-413e-9438-4aea6c89fca5",
+        "99a2d929-4763-417f-a58c-f7f9237b0de1",
+        "c0887275-2d0f-4eb2-8a12-40123cd470ff",
+        "a62ad502-d6ac-4c86-9d1d-cf6f6d367e4d",
+        "0d2c4f61-4f83-41c9-9eb5-475175953a7a",
+        "1ffbde1c-5b14-4223-9ee1-7e9b16b1c2fd",
+        "f8f3ed3e-5686-4212-8a0d-ddcddc9ebd67",
+        "ea3f0c5f-2a0f-4fbc-a75e-264e99fb2391",
+        "d6c9adb6-c36b-4471-acdb-c8d83964a707",
+        "7215e0db-7a08-408e-95c4-c318f5f3df52",
+        "e260884b-ed04-4032-94da-bfc33324cf33",
+        "3f01048d-f283-494a-b3bf-ff9c8b6ce6a9",
+        "153df192-6b14-4f46-8375-859407a316e3",
+        "438d7803-93e0-465d-a0ca-2fdf492cf089",
+        "a04c1409-59bb-4ad0-9e54-7c8b0f66d78a",
+        "447510b5-6bd6-4e11-8dc0-032283b4ed40",
+        "38fdb7ca-f8ff-40c3-91ca-d76176ff0e2c",
+        "95833b9a-7fc9-48f0-babb-1c5ee8ade50b",
+        "35d19b3c-c7eb-4718-aa22-48e2f4b5c496",
+        "5261d899-0f9f-4e39-89d9-feed1d3a0410",
+        "b16ba5c5-6c1e-4e22-afae-4799b14d93b9",
+        "6cd270e1-3fde-46fc-881b-879d6910077b",
+        "fcf01707-5b9d-4ad4-8e75-df93349283fe",
+        "ca60c825-c9df-4d13-8f81-5efdbacbf7d3",
+        "8ca1fe78-6fd6-4465-92e6-3c3c38b7c8ad",
+        "014c035d-8874-4926-a902-c696ec7a7034",
+        "c46fda63-efd1-451a-a41d-f2066d734631",
+        "c440e324-8df3-4327-a1fd-608674165c90",
+        "38cecea3-0fa8-4e17-b258-915d4669cbca",
+        "3b4b5d45-9f65-4436-a433-6223310cf68a",
+        "039f7956-e827-4796-b189-b316f25cd3b5",
+        "98ba26dd-6353-4b8a-9cb6-9c711d119f57"
+      ],
+      "expected": [
+        "baf43b34-7e3f-40c7-a6fe-bd36adbc116e",
+        "497afce0-2ab5-4b2c-af87-a7864d8a9787",
+        "68d1bf2f-8dfc-4fa7-8531-c0780c703be0",
+        "171ec9ea-b2f8-457e-b637-aff5179315de",
+        "b019d943-55d5-4070-9448-a9a8257a3a98",
+        "194deb26-32ec-444e-89e9-3332db047183",
+        "eb144e3f-03fe-49b6-811b-515a43c4917d",
+        "aa13ef03-92e7-4101-b85d-c6e6e1d4717c",
+        "af77f746-ed92-493e-a496-2af78de48cda",
+        "a542bbcc-b656-496d-9d4b-d7f689aff7b7",
+        "85ad3c13-e22d-4beb-b88f-27ba08f239bd",
+        "3337e8d6-4fe8-4441-ae41-0c5c4891002b",
+        "d86a8273-7360-4f81-b09a-117b39cf988e",
+        "68d57458-52e5-4f82-95f7-332bb1826418",
+        "201c6f44-e1f5-46d2-84ac-4ec02b3bac98",
+        "4a586d4e-3349-4c9d-8d41-4c660b17a92c",
+        "d6dd5aa3-7848-4839-8512-52fc14d23dfa",
+        "46b6d16c-894a-4190-9d2f-61ef69434afe",
+        "29f9aa3a-1c36-413e-9438-4aea6c89fca5",
+        "99a2d929-4763-417f-a58c-f7f9237b0de1",
+        "c0887275-2d0f-4eb2-8a12-40123cd470ff",
+        "a62ad502-d6ac-4c86-9d1d-cf6f6d367e4d",
+        "0d2c4f61-4f83-41c9-9eb5-475175953a7a",
+        "1ffbde1c-5b14-4223-9ee1-7e9b16b1c2fd",
+        "f8f3ed3e-5686-4212-8a0d-ddcddc9ebd67",
+        "ea3f0c5f-2a0f-4fbc-a75e-264e99fb2391",
+        "d6c9adb6-c36b-4471-acdb-c8d83964a707",
+        "7215e0db-7a08-408e-95c4-c318f5f3df52",
+        "e260884b-ed04-4032-94da-bfc33324cf33",
+        "3f01048d-f283-494a-b3bf-ff9c8b6ce6a9",
+        "153df192-6b14-4f46-8375-859407a316e3",
+        "438d7803-93e0-465d-a0ca-2fdf492cf089",
+        "a04c1409-59bb-4ad0-9e54-7c8b0f66d78a",
+        "447510b5-6bd6-4e11-8dc0-032283b4ed40",
+        "38fdb7ca-f8ff-40c3-91ca-d76176ff0e2c",
+        "95833b9a-7fc9-48f0-babb-1c5ee8ade50b",
+        "35d19b3c-c7eb-4718-aa22-48e2f4b5c496",
+        "5261d899-0f9f-4e39-89d9-feed1d3a0410",
+        "b16ba5c5-6c1e-4e22-afae-4799b14d93b9",
+        "6cd270e1-3fde-46fc-881b-879d6910077b",
+        "fcf01707-5b9d-4ad4-8e75-df93349283fe",
+        "ca60c825-c9df-4d13-8f81-5efdbacbf7d3",
+        "8ca1fe78-6fd6-4465-92e6-3c3c38b7c8ad",
+        "014c035d-8874-4926-a902-c696ec7a7034",
+        "c46fda63-efd1-451a-a41d-f2066d734631",
+        "c440e324-8df3-4327-a1fd-608674165c90",
+        "38cecea3-0fa8-4e17-b258-915d4669cbca",
+        "3b4b5d45-9f65-4436-a433-6223310cf68a",
+        "039f7956-e827-4796-b189-b316f25cd3b5",
+        "98ba26dd-6353-4b8a-9cb6-9c711d119f57"
+      ],
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "as_of presente",
+      "passed": true,
+      "actual": "2026-12-21T10:00:00.000-05:00",
+      "expected": "RFC3339",
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "GET no modifica persistencia",
+      "passed": true,
+      "actual": {
+        "rings": 1,
+        "customers": 0,
+        "tariffs": 120,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 121,
+        "operations": 120
+      },
+      "expected": {
+        "rings": 1,
+        "customers": 0,
+        "tariffs": 120,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 121,
+        "operations": 120
+      },
+      "severity_if_failed": "ALTA"
+    }
+  ],
+  "snapshots": [],
+  "server_log": "(node:1872) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nAurum local: http://127.0.0.1:62725 · QA habilitado\n",
+  "status": "PASSED"
+}

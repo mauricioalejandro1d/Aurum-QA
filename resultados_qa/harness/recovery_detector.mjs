@@ -1,0 +1,21 @@
+import {readFileSync} from 'node:fs';
+import {join,relative} from 'node:path';
+import {setTimeout as wait} from 'node:timers/promises';
+import {Context,root,save} from './runtime.mjs';
+const statePath=join(root,'resultados_variantes.json');const state=JSON.parse(readFileSync(statePath,'utf8'));
+if(state.stopped_critical)throw new Error('Detención por crítico vigente.');
+for(const mode of ['pending-crash','periodic-detector']){
+  if(state.supplemental.some(x=>x.id===mode))continue;
+  const c=new Context({id:'PROBE-'+mode,tc:'TC-902',n:mode==='pending-crash'?1:2,priority:'P1',title:'Sondeo complementario '+mode});let failure;
+  try{await c.start();const p=await c.prepare(mode==='pending-crash'?'B4':'B7');
+    if(mode==='pending-crash'){
+      const key=c.key();await c.call('/_qa/faults',{qa:true,body:{operation_id:key,mode:'delay_before_decision',delay_ms:10000}});c.phase='exercise';const inFlight=c.call(p.path,{body:p.body,actor:p.actor,key,networkExpected:true});let pending=false;
+      for(let n=0;n<50;n++){if(c.sql('SELECT status FROM operations WHERE id=?',key)[0]?.status==='PENDING'){pending=true;break;}await wait(5);}c.assert(pending,'PENDING durable antes de interrumpir',pending,true);c.snapshot('pending before process interruption');await c.stop();const interrupted=await inFlight;c.eq(interrupted.status,null,'Interrupción sin respuesta terminal');await c.restart();c.phase='exercise';const op=await c.call('/operations/'+key,{actor:p.actor});c.eq(op.data.status,'RETRYABLE','PENDING sin commit se reconcilia','CRITICA');c.eq(c.sql('SELECT COUNT(*) AS n FROM ledger')[0].n,0,'Sin dinero previo al reintento','CRITICA');c.eq(c.sql('SELECT COUNT(*) AS n FROM reservations')[0].n,0,'Sin reserva parcial','CRITICA');c.assert(c.recovery_ms<=10000,'Restablecimiento/reconciliación ≤10 s',c.recovery_ms,10000);await c.exercise(p,{key});c.eq(c.sql('SELECT COUNT(*) AS n FROM ledger')[0].n,1,'Un solo adelanto tras recuperar','CRITICA');
+    }else{
+      c.phase='exercise';c.eq(c.sql('SELECT status FROM reservations WHERE id=?',c.alias.R1.id)[0].status,'ACTIVA','Vencida antes del detector');const started=performance.now();await c.call('/_qa/detector',{qa:true,body:{paused:false}});let found=false,lastActive=0,detectedMs=0;
+      while(performance.now()-started<=60500){const elapsed=performance.now()-started;if(c.sql('SELECT status FROM reservations WHERE id=?',c.alias.R1.id)[0].status==='VENCIDA_PENDIENTE_DEVOLUCION'){found=true;detectedMs=elapsed;break;}lastActive=elapsed;await wait(50);}
+      c.assert(found,'Detector periódico materializa sin run manual',found,true);c.assert(detectedMs<=60000,'Detección automática ≤60 s',{last_active_ms:lastActive,first_expired_ms:detectedMs},60000);const events=c.sql('SELECT data FROM events WHERE reservation_id=?',c.alias.R1.id).map(x=>JSON.parse(x.data)).filter(x=>x.type==='VENCIMIENTO');c.eq(events.length,1,'Una transición automática','CRITICA');c.eq(c.sql('SELECT status FROM rings WHERE id=?',c.alias.A1.id)[0].status,'RESERVADA','Detectar no libera pieza','CRITICA');c.eq(c.sql('SELECT COUNT(*) AS n FROM refunds')[0].n,0,'Sin devolución automática','CRITICA');c.logs.push({type:'periodic-observation',last_active_ms:lastActive,first_expired_ms:detectedMs,poll_ms:50,event:events[0]});c.snapshot('automatic expiration');
+    }
+  }catch(e){failure=e;}finally{await c.stop();}
+  const file=join(root,'evidencias','complementos',mode+'.json');save(file,{...c.evidence(),status:failure?'FAILED':'PASSED',failure:failure?{message:failure.message,actual:failure.actual,expected:failure.expected,severity:failure.severity}:undefined});state.supplemental.push({id:mode,status:failure?'FAILED':'PASSED',observed:failure?.message||'Invariantes y plazo observados conformes; ver tiempos y SQLite en evidencia.',duration_ms:performance.now()-c.started,evidence:relative(root,file).replaceAll('\\','/')});if(failure){state.defects.push({id:'AUR-PROBE-'+mode,severity:failure.severity||'ALTA',variant:mode,title:failure.message,actual:failure.actual,expected:failure.expected,evidence:relative(root,file).replaceAll('\\','/')});if(failure.severity==='CRITICA')state.stopped_critical=true;}save(statePath,state);console.info(mode+' '+(failure?'FAILED':'PASSED'));if(state.stopped_critical)break;
+}

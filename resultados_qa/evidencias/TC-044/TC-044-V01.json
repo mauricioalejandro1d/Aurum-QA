@@ -1,0 +1,1765 @@
+{
+  "case": {
+    "id": "TC-044-V01",
+    "tc": "TC-044",
+    "n": 1,
+    "priority": "P1",
+    "title": "Timeout con resultado incierto y confirmación persistida",
+    "trace": "Todas según ruta; RF-01..12 según perfil; RNF-01..06; DT-05/07/09/10",
+    "source": "05:525 T-03; V01..V08",
+    "example": {
+      "fallo": "límite de 5 segundos sin recuperar respuesta terminal",
+      "respuesta": "HTTP 503 con OUTCOME_UNKNOWN"
+    },
+    "expected": "Then del escenario fuente y oráculo A.2"
+  },
+  "round": 1,
+  "db": ".local\\qa_campaign\\2026-12-22T18-50-37-583Z\\TC-044-V01-R01.sqlite",
+  "url": "http://127.0.0.1:55796",
+  "duration_ms": 5929.172899999998,
+  "requests": [
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "ADMINISTRADOR",
+          "slot": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:02 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "9ae23962-3fb8-44b4-9d9f-1e2815a60c30"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-admin-1",
+          "role": "ADMINISTRADOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 8.682300000000396
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "ADMINISTRADOR",
+          "slot": 2
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:02 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "21d644b9-197b-4cc4-baad-3b528c392696"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-admin-2",
+          "role": "ADMINISTRADOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 3.147800000002462
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "VENDEDOR",
+          "slot": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:02 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "3c8f7bda-7e99-436f-a268-911bd34e6ca8"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-seller-1",
+          "role": "VENDEDOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 2.272000000000844
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "VENDEDOR",
+          "slot": 2
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:02 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "4363f6ef-c738-4acb-bccf-01c036390060"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-seller-2",
+          "role": "VENDEDOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 4.501299999999901
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/tariff-versions",
+      "actor": "ADM1",
+      "key": "50000000-0000-4000-8000-044001001001",
+      "request": {
+        "body": {
+          "metal": "ORO_18K",
+          "effective_date": "2026-12-21",
+          "price_per_gram": "200.00",
+          "reason": "Ajuste QA"
+        },
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          },
+          "Content-Type": "application/json",
+          "Idempotency-Key": "50000000-0000-4000-8000-044001001001"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:02 GMT",
+          "keep-alive": "timeout=5",
+          "location": "/api/v1/tariff-versions/ea267d1a-07ce-4598-bad7-f37349bf12d6",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "3bbacad2-e1f5-4de1-b5c0-ed582435e884"
+        },
+        "body": {
+          "id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+          "operation_id": "50000000-0000-4000-8000-044001001001",
+          "created_at": "2026-12-21T10:00:00.000-05:00",
+          "metal": "ORO_18K",
+          "effective_date": "2026-12-21",
+          "price_per_gram": "200.00",
+          "reason": "Ajuste QA",
+          "version": 1,
+          "actor": "qa-admin-1",
+          "recorded_at": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 5.708299999998417
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/rings",
+      "actor": "ADM1",
+      "key": "50000000-0000-4000-8000-044001002001",
+      "request": {
+        "body": {
+          "code": "A-001",
+          "metal": "ORO_18K",
+          "size": 16,
+          "net_weight_g": "5.000",
+          "stone_description": "Diamante natural",
+          "stone_value": "500.00",
+          "metal_certificate_ref": "MET-001",
+          "stone_document_type": "GARANTIA",
+          "stone_document_ref": "GAR-001"
+        },
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          },
+          "Content-Type": "application/json",
+          "Idempotency-Key": "50000000-0000-4000-8000-044001002001"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:02 GMT",
+          "keep-alive": "timeout=5",
+          "location": "/api/v1/rings/54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "9016c96c-86ea-4e41-ab0b-ecdfacce7484"
+        },
+        "body": {
+          "id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+          "operation_id": "50000000-0000-4000-8000-044001002001",
+          "created_at": "2026-12-21T10:00:00.000-05:00",
+          "code": "A-001",
+          "metal": "ORO_18K",
+          "size": 16,
+          "net_weight_g": "5.000",
+          "stone_description": "Diamante natural",
+          "stone_value": "500.00",
+          "metal_certificate_ref": "MET-001",
+          "stone_document_type": "GARANTIA",
+          "stone_document_ref": "GAR-001",
+          "status": "DISPONIBLE",
+          "presentation": {
+            "metal_certificate": true,
+            "stone_document": true,
+            "illuminated_case": true,
+            "elegant_bag": true,
+            "additional_charge": "0.00"
+          }
+        }
+      },
+      "elapsed_ms": 4.45339999999851
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/customers",
+      "actor": "ADM1",
+      "key": "50000000-0000-4000-8000-044001003001",
+      "request": {
+        "body": {
+          "name": {
+            "omitted": true,
+            "codepoints": 11
+          },
+          "document": {
+            "omitted": true,
+            "codepoints": 6
+          },
+          "phone": {
+            "omitted": true,
+            "codepoints": 12
+          },
+          "email": {
+            "omitted": true,
+            "codepoints": 16
+          }
+        },
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          },
+          "Content-Type": "application/json",
+          "Idempotency-Key": "50000000-0000-4000-8000-044001003001"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:02 GMT",
+          "keep-alive": "timeout=5",
+          "location": "/api/v1/customers/58174083-f283-478f-a58f-e1718d327908",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "f9dd7438-a3ea-415a-822a-3bf8249e46b7"
+        },
+        "body": {
+          "id": "58174083-f283-478f-a58f-e1718d327908",
+          "operation_id": "50000000-0000-4000-8000-044001003001",
+          "created_at": "2026-12-21T10:00:00.000-05:00",
+          "name": {
+            "omitted": true,
+            "codepoints": 11
+          },
+          "document": {
+            "omitted": true,
+            "codepoints": 6
+          },
+          "phone": {
+            "omitted": true,
+            "codepoints": 12
+          },
+          "email": {
+            "omitted": true,
+            "codepoints": 16
+          }
+        }
+      },
+      "elapsed_ms": 5.114300000001094
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/customers",
+      "actor": "ADM1",
+      "key": "50000000-0000-4000-8000-044001004001",
+      "request": {
+        "body": {
+          "name": {
+            "omitted": true,
+            "codepoints": 11
+          },
+          "document": {
+            "omitted": true,
+            "codepoints": 6
+          },
+          "phone": {
+            "omitted": true,
+            "codepoints": 12
+          },
+          "email": {
+            "omitted": true,
+            "codepoints": 16
+          }
+        },
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          },
+          "Content-Type": "application/json",
+          "Idempotency-Key": "50000000-0000-4000-8000-044001004001"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:02 GMT",
+          "keep-alive": "timeout=5",
+          "location": "/api/v1/customers/0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "bbb377ac-f73a-4783-bffa-1457588e4324"
+        },
+        "body": {
+          "id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+          "operation_id": "50000000-0000-4000-8000-044001004001",
+          "created_at": "2026-12-21T10:00:00.000-05:00",
+          "name": {
+            "omitted": true,
+            "codepoints": 11
+          },
+          "document": {
+            "omitted": true,
+            "codepoints": 6
+          },
+          "phone": {
+            "omitted": true,
+            "codepoints": 12
+          },
+          "email": {
+            "omitted": true,
+            "codepoints": 16
+          }
+        }
+      },
+      "elapsed_ms": 5.7335000000020955
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/faults",
+      "actor": "ADM1",
+      "request": {
+        "body": {
+          "operation_id": "50000000-0000-4000-8000-044001006001",
+          "mode": "delay_response"
+        },
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          },
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:02 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "09f97c16-c05a-439f-b7d4-1fa15819a3e5"
+        },
+        "body": {
+          "operation_id": "50000000-0000-4000-8000-044001006001",
+          "armed": true
+        }
+      },
+      "elapsed_ms": 2.160200000002078
+    },
+    {
+      "phase": "exercise",
+      "method": "POST",
+      "path": "/reservations",
+      "actor": "VEN1",
+      "key": "50000000-0000-4000-8000-044001006001",
+      "request": {
+        "body": {
+          "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+          "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+          "amount": "525.00",
+          "payment_reference": "SIM-T044-V001-I005",
+          "expected_price": "1500.00",
+          "expected_tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6"
+        },
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          },
+          "Content-Type": "application/json",
+          "Idempotency-Key": "50000000-0000-4000-8000-044001006001"
+        }
+      },
+      "response": {
+        "status": 503,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:07 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "retry-after": "1",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "9ff16330-b153-4e8d-89ee-f202415e6961"
+        },
+        "body": {
+          "error": {
+            "code": "OUTCOME_UNKNOWN",
+            "message": "No se recibió el resultado final. Consulta esta misma intención antes de volver a operar.",
+            "fields": []
+          },
+          "request_id": "9ff16330-b153-4e8d-89ee-f202415e6961",
+          "operation_id": "50000000-0000-4000-8000-044001006001"
+        }
+      },
+      "elapsed_ms": 5018.234399999998
+    },
+    {
+      "phase": "exercise",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "ADMINISTRADOR",
+          "slot": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:08 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "403c4fe3-28dd-4fc0-af0b-31fa386a8682"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-admin-1",
+          "role": "ADMINISTRADOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 10.889500000001135
+    },
+    {
+      "phase": "exercise",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "ADMINISTRADOR",
+          "slot": 2
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:08 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "d6723251-4058-40e6-b907-d6e818fa4da4"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-admin-2",
+          "role": "ADMINISTRADOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 4.923700000003009
+    },
+    {
+      "phase": "exercise",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "VENDEDOR",
+          "slot": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:08 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "e7b08302-39f8-4a3f-b5fe-37438576050f"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-seller-1",
+          "role": "VENDEDOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 3.132499999999709
+    },
+    {
+      "phase": "exercise",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "VENDEDOR",
+          "slot": 2
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:08 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "1ba9dacc-98c2-4118-a175-68b048133845"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-seller-2",
+          "role": "VENDEDOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 3.490399999998772
+    },
+    {
+      "type": "restart",
+      "recovery_ms": 376.6947
+    },
+    {
+      "phase": "exercise",
+      "method": "GET",
+      "path": "/operations/50000000-0000-4000-8000-044001006001",
+      "actor": "VEN1",
+      "request": {
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:08 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "0cb06f1c-fded-4d84-b05a-495a13a76bf6"
+        },
+        "body": {
+          "operation_id": "50000000-0000-4000-8000-044001006001",
+          "status": "SUCCEEDED",
+          "created_at": "2026-12-21T15:00:00.000Z",
+          "updated_at": "2026-12-21T15:00:00.000Z",
+          "http_status": 201,
+          "resource_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+          "response": {
+            "id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+            "operation_id": "50000000-0000-4000-8000-044001006001",
+            "created_at": "2026-12-21T10:00:00.000-05:00",
+            "reservation_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+            "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+            "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+            "status": "ACTIVA",
+            "advance_payment_id": "05a3c488-2171-4691-9e21-5de708225023",
+            "advance_amount": "525.00",
+            "original_price": "1500.00",
+            "balance": "975.00",
+            "pricing_snapshot": {
+              "metal": "ORO_18K",
+              "net_weight_g": "5.000",
+              "stone_value": "500.00",
+              "tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+              "price_per_gram": "200.00",
+              "metal_value": "1000.00",
+              "price": "1500.00"
+            },
+            "protection_last_day": "2026-12-28",
+            "protection_until": "2026-12-29T00:00:00.000-05:00",
+            "expires_at": "2027-01-21T10:00:00.000-05:00"
+          }
+        }
+      },
+      "elapsed_ms": 1.733699999997043
+    },
+    {
+      "phase": "exercise",
+      "method": "POST",
+      "path": "/reservations",
+      "actor": "VEN1",
+      "key": "50000000-0000-4000-8000-044001006001",
+      "request": {
+        "body": {
+          "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+          "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+          "amount": "525.00",
+          "payment_reference": "SIM-T044-V001-I005",
+          "expected_price": "1500.00",
+          "expected_tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6"
+        },
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          },
+          "Content-Type": "application/json",
+          "Idempotency-Key": "50000000-0000-4000-8000-044001006001"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:51:08 GMT",
+          "idempotency-replayed": "true",
+          "keep-alive": "timeout=5",
+          "location": "/api/v1/reservations/e0b95e13-b97f-4694-94d6-3b840f130c8f",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "0e5fbdf9-021b-4c7e-becb-218c15f4ee68"
+        },
+        "body": {
+          "id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+          "operation_id": "50000000-0000-4000-8000-044001006001",
+          "created_at": "2026-12-21T10:00:00.000-05:00",
+          "reservation_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+          "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+          "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+          "status": "ACTIVA",
+          "advance_payment_id": "05a3c488-2171-4691-9e21-5de708225023",
+          "advance_amount": "525.00",
+          "original_price": "1500.00",
+          "balance": "975.00",
+          "pricing_snapshot": {
+            "metal": "ORO_18K",
+            "net_weight_g": "5.000",
+            "stone_value": "500.00",
+            "tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+            "price_per_gram": "200.00",
+            "metal_value": "1000.00",
+            "price": "1500.00"
+          },
+          "protection_last_day": "2026-12-28",
+          "protection_until": "2026-12-29T00:00:00.000-05:00",
+          "expires_at": "2027-01-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 2.502199999998993
+    }
+  ],
+  "assertions": [
+    {
+      "label": "Timeout incierto",
+      "passed": true,
+      "actual": 503,
+      "expected": 503,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Sin afirmar fracaso financiero",
+      "passed": true,
+      "actual": "OUTCOME_UNKNOWN",
+      "expected": "OUTCOME_UNKNOWN",
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Intención recuperable",
+      "passed": true,
+      "actual": "50000000-0000-4000-8000-044001006001",
+      "expected": "50000000-0000-4000-8000-044001006001",
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Resultado después de reinicio",
+      "passed": true,
+      "actual": "SUCCEEDED",
+      "expected": "SUCCEEDED",
+      "severity_if_failed": "CRITICA"
+    },
+    {
+      "label": "Reconciliación ≤10 s",
+      "passed": true,
+      "actual": 378.47000000000116,
+      "expected": 10000,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Replay recuperado 201",
+      "passed": true,
+      "actual": 201,
+      "expected": 201,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Recurso original tras reinicio",
+      "passed": true,
+      "actual": {
+        "id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+        "operation_id": "50000000-0000-4000-8000-044001006001",
+        "created_at": "2026-12-21T10:00:00.000-05:00",
+        "reservation_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+        "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+        "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+        "status": "ACTIVA",
+        "advance_payment_id": "05a3c488-2171-4691-9e21-5de708225023",
+        "advance_amount": "525.00",
+        "original_price": "1500.00",
+        "balance": "975.00",
+        "pricing_snapshot": {
+          "metal": "ORO_18K",
+          "net_weight_g": "5.000",
+          "stone_value": "500.00",
+          "tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+          "price_per_gram": "200.00",
+          "metal_value": "1000.00",
+          "price": "1500.00"
+        },
+        "protection_last_day": "2026-12-28",
+        "protection_until": "2026-12-29T00:00:00.000-05:00",
+        "expires_at": "2027-01-21T10:00:00.000-05:00"
+      },
+      "expected": {
+        "id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+        "operation_id": "50000000-0000-4000-8000-044001006001",
+        "created_at": "2026-12-21T10:00:00.000-05:00",
+        "reservation_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+        "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+        "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+        "status": "ACTIVA",
+        "advance_payment_id": "05a3c488-2171-4691-9e21-5de708225023",
+        "advance_amount": "525.00",
+        "original_price": "1500.00",
+        "balance": "975.00",
+        "pricing_snapshot": {
+          "metal": "ORO_18K",
+          "net_weight_g": "5.000",
+          "stone_value": "500.00",
+          "tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+          "price_per_gram": "200.00",
+          "metal_value": "1000.00",
+          "price": "1500.00"
+        },
+        "protection_last_day": "2026-12-28",
+        "protection_until": "2026-12-29T00:00:00.000-05:00",
+        "expires_at": "2027-01-21T10:00:00.000-05:00"
+      },
+      "severity_if_failed": "CRITICA"
+    },
+    {
+      "label": "Replay terminal",
+      "passed": true,
+      "actual": "true",
+      "expected": "true",
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Una operación por UUID",
+      "passed": true,
+      "actual": 1,
+      "expected": 1,
+      "severity_if_failed": "CRITICA"
+    },
+    {
+      "label": "Intención confirmada",
+      "passed": true,
+      "actual": "SUCCEEDED",
+      "expected": "SUCCEEDED",
+      "severity_if_failed": "CRITICA"
+    },
+    {
+      "label": "Un movimiento exacto por intención",
+      "passed": true,
+      "actual": [
+        "525.00"
+      ],
+      "expected": [
+        "525.00"
+      ],
+      "severity_if_failed": "CRITICA"
+    }
+  ],
+  "snapshots": [
+    {
+      "label": "before lost terminal response",
+      "clock": "2026-12-21T10:00:00.000-05:00",
+      "counts": {
+        "rings": 2,
+        "customers": 2,
+        "tariffs": 1,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 5,
+        "operations": 4
+      },
+      "rows": {
+        "rings": [
+          {
+            "id": "b63e9ef3-6e37-48c9-94d2-4c7d5f5d8390",
+            "code": "QA-MARKER",
+            "status": "DISPONIBLE",
+            "data": {
+              "id": "b63e9ef3-6e37-48c9-94d2-4c7d5f5d8390",
+              "operation_id": "d7776857-e3db-4e6a-a77b-30d1172a5f00",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "QA-MARKER",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+            "code": "A-001",
+            "status": "DISPONIBLE",
+            "data": {
+              "id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+              "operation_id": "50000000-0000-4000-8000-044001002001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "A-001",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          }
+        ],
+        "customers": [
+          {
+            "id": "58174083-f283-478f-a58f-e1718d327908",
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+            "created_at": "2026-12-21T15:00:00.000Z"
+          }
+        ],
+        "tariffs": [
+          {
+            "id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+            "metal": "ORO_18K",
+            "effective_date": "2026-12-21",
+            "version": 1,
+            "data": {
+              "id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+              "operation_id": "50000000-0000-4000-8000-044001001001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 1,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          }
+        ],
+        "reservations": [],
+        "ledger": [],
+        "sales": [],
+        "settlements": [],
+        "refunds": [],
+        "events": [
+          {
+            "id": "b2dcede4-0d00-439e-b944-96ef33fd1d45",
+            "ring_id": "b63e9ef3-6e37-48c9-94d2-4c7d5f5d8390",
+            "customer_id": null,
+            "reservation_id": null,
+            "data": {
+              "ring_id": "b63e9ef3-6e37-48c9-94d2-4c7d5f5d8390",
+              "status": "DISPONIBLE",
+              "id": "b2dcede4-0d00-439e-b944-96ef33fd1d45",
+              "operation_id": "d7776857-e3db-4e6a-a77b-30d1172a5f00",
+              "actor": "fixture",
+              "role": "SYSTEM",
+              "type": "ALTA_PIEZA",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "13dd8f8b-b833-437f-a2ba-9e2e6f18747a",
+            "ring_id": null,
+            "customer_id": null,
+            "reservation_id": null,
+            "data": {
+              "tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+              "metal": "ORO_18K",
+              "price_per_gram": "200.00",
+              "effective_date": "2026-12-21",
+              "version": 1,
+              "id": "13dd8f8b-b833-437f-a2ba-9e2e6f18747a",
+              "operation_id": "50000000-0000-4000-8000-044001001001",
+              "actor": "qa-admin-1",
+              "role": "ADMINISTRADOR",
+              "type": "VERSION_TARIFA",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "a7a42c84-153c-4435-bb8b-3cd64c4e4746",
+            "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+            "customer_id": null,
+            "reservation_id": null,
+            "data": {
+              "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+              "status": "DISPONIBLE",
+              "id": "a7a42c84-153c-4435-bb8b-3cd64c4e4746",
+              "operation_id": "50000000-0000-4000-8000-044001002001",
+              "actor": "qa-admin-1",
+              "role": "ADMINISTRADOR",
+              "type": "ALTA_PIEZA",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "8dfd0106-7447-4ec3-8c9f-39038e2bdd1c",
+            "ring_id": null,
+            "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+            "reservation_id": null,
+            "data": {
+              "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+              "id": "8dfd0106-7447-4ec3-8c9f-39038e2bdd1c",
+              "operation_id": "50000000-0000-4000-8000-044001003001",
+              "actor": "qa-admin-1",
+              "role": "ADMINISTRADOR",
+              "type": "ALTA_CLIENTE",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "838be9cc-d257-4207-993c-f7c4f32bb04a",
+            "ring_id": null,
+            "customer_id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+            "reservation_id": null,
+            "data": {
+              "customer_id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+              "id": "838be9cc-d257-4207-993c-f7c4f32bb04a",
+              "operation_id": "50000000-0000-4000-8000-044001004001",
+              "actor": "qa-admin-1",
+              "role": "ADMINISTRADOR",
+              "type": "ALTA_CLIENTE",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          }
+        ],
+        "operations": [
+          {
+            "id": "50000000-0000-4000-8000-044001001001",
+            "actor": "qa-admin-1",
+            "status": "SUCCEEDED",
+            "http_status": 201,
+            "resource_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+            "response": {
+              "id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+              "operation_id": "50000000-0000-4000-8000-044001001001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 1,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z",
+            "updated_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "50000000-0000-4000-8000-044001002001",
+            "actor": "qa-admin-1",
+            "status": "SUCCEEDED",
+            "http_status": 201,
+            "resource_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+            "response": {
+              "id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+              "operation_id": "50000000-0000-4000-8000-044001002001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "A-001",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            "created_at": "2026-12-21T15:00:00.000Z",
+            "updated_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "50000000-0000-4000-8000-044001003001",
+            "actor": "qa-admin-1",
+            "status": "SUCCEEDED",
+            "http_status": 201,
+            "resource_id": "58174083-f283-478f-a58f-e1718d327908",
+            "response": {
+              "id": "58174083-f283-478f-a58f-e1718d327908",
+              "operation_id": "50000000-0000-4000-8000-044001003001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 11
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 6
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            "created_at": "2026-12-21T15:00:00.000Z",
+            "updated_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "50000000-0000-4000-8000-044001004001",
+            "actor": "qa-admin-1",
+            "status": "SUCCEEDED",
+            "http_status": 201,
+            "resource_id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+            "response": {
+              "id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+              "operation_id": "50000000-0000-4000-8000-044001004001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 11
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 6
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            "created_at": "2026-12-21T15:00:00.000Z",
+            "updated_at": "2026-12-21T15:00:00.000Z"
+          }
+        ]
+      },
+      "foreign_key_violations": []
+    },
+    {
+      "label": "after recovery",
+      "clock": "2026-12-21T10:00:00.000-05:00",
+      "counts": {
+        "rings": 2,
+        "customers": 2,
+        "tariffs": 1,
+        "reservations": 1,
+        "ledger": 1,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 6,
+        "operations": 5
+      },
+      "rows": {
+        "rings": [
+          {
+            "id": "b63e9ef3-6e37-48c9-94d2-4c7d5f5d8390",
+            "code": "QA-MARKER",
+            "status": "DISPONIBLE",
+            "data": {
+              "id": "b63e9ef3-6e37-48c9-94d2-4c7d5f5d8390",
+              "operation_id": "d7776857-e3db-4e6a-a77b-30d1172a5f00",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "QA-MARKER",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+            "code": "A-001",
+            "status": "RESERVADA",
+            "data": {
+              "id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+              "operation_id": "50000000-0000-4000-8000-044001002001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "A-001",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          }
+        ],
+        "customers": [
+          {
+            "id": "58174083-f283-478f-a58f-e1718d327908",
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+            "created_at": "2026-12-21T15:00:00.000Z"
+          }
+        ],
+        "tariffs": [
+          {
+            "id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+            "metal": "ORO_18K",
+            "effective_date": "2026-12-21",
+            "version": 1,
+            "data": {
+              "id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+              "operation_id": "50000000-0000-4000-8000-044001001001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 1,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          }
+        ],
+        "reservations": [
+          {
+            "id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+            "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+            "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+            "status": "ACTIVA",
+            "expires_at": "2027-01-21T15:00:00.000Z",
+            "data": {
+              "id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+              "operation_id": "50000000-0000-4000-8000-044001006001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "reservation_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+              "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+              "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+              "status": "ACTIVA",
+              "advance_payment_id": "05a3c488-2171-4691-9e21-5de708225023",
+              "advance_amount": "525.00",
+              "original_price": "1500.00",
+              "balance": "975.00",
+              "pricing_snapshot": {
+                "metal": "ORO_18K",
+                "net_weight_g": "5.000",
+                "stone_value": "500.00",
+                "tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+                "price_per_gram": "200.00",
+                "metal_value": "1000.00",
+                "price": "1500.00"
+              },
+              "protection_last_day": "2026-12-28",
+              "protection_until": "2026-12-29T00:00:00.000-05:00",
+              "expires_at": "2027-01-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          }
+        ],
+        "ledger": [
+          {
+            "id": "05a3c488-2171-4691-9e21-5de708225023",
+            "reference": "SIM-T044-V001-I005",
+            "kind": "ADELANTO",
+            "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+            "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+            "reservation_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+            "data": {
+              "id": "05a3c488-2171-4691-9e21-5de708225023",
+              "payment_id": "05a3c488-2171-4691-9e21-5de708225023",
+              "operation_id": "50000000-0000-4000-8000-044001006001",
+              "type": "ADELANTO",
+              "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+              "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+              "reservation_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+              "amount": "525.00",
+              "currency": "PEN",
+              "payment_reference": "SIM-T044-V001-I005",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          }
+        ],
+        "sales": [],
+        "settlements": [],
+        "refunds": [],
+        "events": [
+          {
+            "id": "b2dcede4-0d00-439e-b944-96ef33fd1d45",
+            "ring_id": "b63e9ef3-6e37-48c9-94d2-4c7d5f5d8390",
+            "customer_id": null,
+            "reservation_id": null,
+            "data": {
+              "ring_id": "b63e9ef3-6e37-48c9-94d2-4c7d5f5d8390",
+              "status": "DISPONIBLE",
+              "id": "b2dcede4-0d00-439e-b944-96ef33fd1d45",
+              "operation_id": "d7776857-e3db-4e6a-a77b-30d1172a5f00",
+              "actor": "fixture",
+              "role": "SYSTEM",
+              "type": "ALTA_PIEZA",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "13dd8f8b-b833-437f-a2ba-9e2e6f18747a",
+            "ring_id": null,
+            "customer_id": null,
+            "reservation_id": null,
+            "data": {
+              "tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+              "metal": "ORO_18K",
+              "price_per_gram": "200.00",
+              "effective_date": "2026-12-21",
+              "version": 1,
+              "id": "13dd8f8b-b833-437f-a2ba-9e2e6f18747a",
+              "operation_id": "50000000-0000-4000-8000-044001001001",
+              "actor": "qa-admin-1",
+              "role": "ADMINISTRADOR",
+              "type": "VERSION_TARIFA",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "a7a42c84-153c-4435-bb8b-3cd64c4e4746",
+            "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+            "customer_id": null,
+            "reservation_id": null,
+            "data": {
+              "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+              "status": "DISPONIBLE",
+              "id": "a7a42c84-153c-4435-bb8b-3cd64c4e4746",
+              "operation_id": "50000000-0000-4000-8000-044001002001",
+              "actor": "qa-admin-1",
+              "role": "ADMINISTRADOR",
+              "type": "ALTA_PIEZA",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "8dfd0106-7447-4ec3-8c9f-39038e2bdd1c",
+            "ring_id": null,
+            "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+            "reservation_id": null,
+            "data": {
+              "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+              "id": "8dfd0106-7447-4ec3-8c9f-39038e2bdd1c",
+              "operation_id": "50000000-0000-4000-8000-044001003001",
+              "actor": "qa-admin-1",
+              "role": "ADMINISTRADOR",
+              "type": "ALTA_CLIENTE",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "838be9cc-d257-4207-993c-f7c4f32bb04a",
+            "ring_id": null,
+            "customer_id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+            "reservation_id": null,
+            "data": {
+              "customer_id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+              "id": "838be9cc-d257-4207-993c-f7c4f32bb04a",
+              "operation_id": "50000000-0000-4000-8000-044001004001",
+              "actor": "qa-admin-1",
+              "role": "ADMINISTRADOR",
+              "type": "ALTA_CLIENTE",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00",
+              "created_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "4a43e440-6dae-421a-9c3f-52acb8d9f5f6",
+            "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+            "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+            "reservation_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+            "data": {
+              "id": "4a43e440-6dae-421a-9c3f-52acb8d9f5f6",
+              "operation_id": "50000000-0000-4000-8000-044001006001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "reservation_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+              "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+              "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+              "status": "ACTIVA",
+              "advance_payment_id": "05a3c488-2171-4691-9e21-5de708225023",
+              "advance_amount": "525.00",
+              "original_price": "1500.00",
+              "balance": "975.00",
+              "pricing_snapshot": {
+                "metal": "ORO_18K",
+                "net_weight_g": "5.000",
+                "stone_value": "500.00",
+                "tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+                "price_per_gram": "200.00",
+                "metal_value": "1000.00",
+                "price": "1500.00"
+              },
+              "protection_last_day": "2026-12-28",
+              "protection_until": "2026-12-29T00:00:00.000-05:00",
+              "expires_at": "2027-01-21T10:00:00.000-05:00",
+              "amount": "525.00",
+              "currency": "PEN",
+              "payment_id": "05a3c488-2171-4691-9e21-5de708225023",
+              "actor": "qa-seller-1",
+              "role": "VENDEDOR",
+              "type": "RESERVA",
+              "result": "CONFIRMED",
+              "occurred_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z"
+          }
+        ],
+        "operations": [
+          {
+            "id": "50000000-0000-4000-8000-044001001001",
+            "actor": "qa-admin-1",
+            "status": "SUCCEEDED",
+            "http_status": 201,
+            "resource_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+            "response": {
+              "id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+              "operation_id": "50000000-0000-4000-8000-044001001001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "metal": "ORO_18K",
+              "effective_date": "2026-12-21",
+              "price_per_gram": "200.00",
+              "reason": "Ajuste QA",
+              "version": 1,
+              "actor": "qa-admin-1",
+              "recorded_at": "2026-12-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z",
+            "updated_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "50000000-0000-4000-8000-044001002001",
+            "actor": "qa-admin-1",
+            "status": "SUCCEEDED",
+            "http_status": 201,
+            "resource_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+            "response": {
+              "id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+              "operation_id": "50000000-0000-4000-8000-044001002001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "code": "A-001",
+              "metal": "ORO_18K",
+              "size": 16,
+              "net_weight_g": "5.000",
+              "stone_description": "Diamante natural",
+              "stone_value": "500.00",
+              "metal_certificate_ref": "MET-001",
+              "stone_document_type": "GARANTIA",
+              "stone_document_ref": "GAR-001",
+              "status": "DISPONIBLE",
+              "presentation": {
+                "metal_certificate": true,
+                "stone_document": true,
+                "illuminated_case": true,
+                "elegant_bag": true,
+                "additional_charge": "0.00"
+              }
+            },
+            "created_at": "2026-12-21T15:00:00.000Z",
+            "updated_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "50000000-0000-4000-8000-044001003001",
+            "actor": "qa-admin-1",
+            "status": "SUCCEEDED",
+            "http_status": 201,
+            "resource_id": "58174083-f283-478f-a58f-e1718d327908",
+            "response": {
+              "id": "58174083-f283-478f-a58f-e1718d327908",
+              "operation_id": "50000000-0000-4000-8000-044001003001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 11
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 6
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            "created_at": "2026-12-21T15:00:00.000Z",
+            "updated_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "50000000-0000-4000-8000-044001004001",
+            "actor": "qa-admin-1",
+            "status": "SUCCEEDED",
+            "http_status": 201,
+            "resource_id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+            "response": {
+              "id": "0afe250f-24f6-40a0-adcf-e5ec3d6bc628",
+              "operation_id": "50000000-0000-4000-8000-044001004001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 11
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 6
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            "created_at": "2026-12-21T15:00:00.000Z",
+            "updated_at": "2026-12-21T15:00:00.000Z"
+          },
+          {
+            "id": "50000000-0000-4000-8000-044001006001",
+            "actor": "qa-seller-1",
+            "status": "SUCCEEDED",
+            "http_status": 201,
+            "resource_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+            "response": {
+              "id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+              "operation_id": "50000000-0000-4000-8000-044001006001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "reservation_id": "e0b95e13-b97f-4694-94d6-3b840f130c8f",
+              "ring_id": "54725f3e-3f96-4e0d-9ef1-49469edba3b8",
+              "customer_id": "58174083-f283-478f-a58f-e1718d327908",
+              "status": "ACTIVA",
+              "advance_payment_id": "05a3c488-2171-4691-9e21-5de708225023",
+              "advance_amount": "525.00",
+              "original_price": "1500.00",
+              "balance": "975.00",
+              "pricing_snapshot": {
+                "metal": "ORO_18K",
+                "net_weight_g": "5.000",
+                "stone_value": "500.00",
+                "tariff_version_id": "ea267d1a-07ce-4598-bad7-f37349bf12d6",
+                "price_per_gram": "200.00",
+                "metal_value": "1000.00",
+                "price": "1500.00"
+              },
+              "protection_last_day": "2026-12-28",
+              "protection_until": "2026-12-29T00:00:00.000-05:00",
+              "expires_at": "2027-01-21T10:00:00.000-05:00"
+            },
+            "created_at": "2026-12-21T15:00:00.000Z",
+            "updated_at": "2026-12-21T15:00:00.000Z"
+          }
+        ]
+      },
+      "foreign_key_violations": []
+    }
+  ],
+  "server_log": "(node:18560) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nAurum local: http://127.0.0.1:55754 · QA habilitado\n(node:23272) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nAurum local: http://127.0.0.1:55796 · QA habilitado\n",
+  "status": "PASSED"
+}

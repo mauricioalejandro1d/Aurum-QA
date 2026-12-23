@@ -1,0 +1,1484 @@
+{
+  "case": {
+    "id": "TC-073-V23",
+    "tc": "TC-073",
+    "n": 23,
+    "priority": "P2",
+    "title": "Paginación, filtros y valores por defecto",
+    "trace": "Todas; RF-01/03/05/07/10/12; RNF-06; DT-07/08",
+    "source": "R2-07; D.3 V01..V52",
+    "example": null,
+    "field": "/customers limit",
+    "value": "omitido",
+    "expected": "200; 50 items y total 120"
+  },
+  "round": 1,
+  "db": ".local\\qa_campaign\\2026-12-22T18-56-39-161Z\\TC-073-V23-R01.sqlite",
+  "url": "http://127.0.0.1:62868",
+  "duration_ms": 466.6229000000021,
+  "requests": [
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "ADMINISTRADOR",
+          "slot": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:32 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "a75a240c-67c3-459f-ad53-b38da93db841"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-admin-1",
+          "role": "ADMINISTRADOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 10.16370000000461
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "ADMINISTRADOR",
+          "slot": 2
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:32 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "349cfd45-ba38-434f-b601-f5790d15cdc0"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-admin-2",
+          "role": "ADMINISTRADOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 2.9993000000031316
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "VENDEDOR",
+          "slot": 1
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:32 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "9d4d22bb-aafc-439f-9f7c-ab3125107bcf"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-seller-1",
+          "role": "VENDEDOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 2.522400000001653
+    },
+    {
+      "phase": "setup",
+      "method": "POST",
+      "path": "/_qa/sessions",
+      "actor": null,
+      "request": {
+        "body": {
+          "role": "VENDEDOR",
+          "slot": 2
+        },
+        "headers": {
+          "Content-Type": "application/json",
+          "X-Aurum-QA": "local"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:32 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "ace82441-e54d-4e8a-8553-fce28fad5827"
+        },
+        "body": {
+          "token": {
+            "omitted": true,
+            "codepoints": 43
+          },
+          "actor": "qa-seller-2",
+          "role": "VENDEDOR",
+          "expires_at": "2026-12-21T10:30:00.000-05:00",
+          "now": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 2.6010000000023865
+    },
+    {
+      "phase": "exercise",
+      "method": "GET",
+      "path": "/customers",
+      "actor": "VEN1",
+      "request": {
+        "headers": {
+          "Authorization": {
+            "omitted": true,
+            "codepoints": 10
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store",
+          "connection": "keep-alive",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Tue, 22 Dec 2026 18:57:32 GMT",
+          "keep-alive": "timeout=5",
+          "referrer-policy": "same-origin",
+          "transfer-encoding": "chunked",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-request-id": "9a14962d-f300-496d-9552-712ad1667293"
+        },
+        "body": {
+          "items": [
+            {
+              "id": "01d2596a-3c79-48c8-b7a2-363641e3af84",
+              "operation_id": "50000000-0000-4000-8000-073001051001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "04ca259c-9848-44cb-bec6-137a11532bbb",
+              "operation_id": "50000000-0000-4000-8000-073001115001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 8
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 17
+              }
+            },
+            {
+              "id": "059f24da-9f53-4806-afb7-84a119b6014d",
+              "operation_id": "50000000-0000-4000-8000-073001089001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "0aecbefd-d9a5-49de-98a9-e815fbbedc32",
+              "operation_id": "50000000-0000-4000-8000-073001100001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 8
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 17
+              }
+            },
+            {
+              "id": "0bde0260-72c5-43cd-93c1-4a6e20281bc4",
+              "operation_id": "50000000-0000-4000-8000-073001109001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 8
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 17
+              }
+            },
+            {
+              "id": "1058248f-b32f-42db-9b0c-dfe1cea1758e",
+              "operation_id": "50000000-0000-4000-8000-073001012001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "11787223-fe3c-4f05-bd8f-34c3b22324c9",
+              "operation_id": "50000000-0000-4000-8000-073001008001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 6
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 15
+              }
+            },
+            {
+              "id": "178ecbff-7e87-4c6d-8e4d-1e84ee943483",
+              "operation_id": "50000000-0000-4000-8000-073001015001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "1878863e-ca90-4696-95d8-0b2dac7613db",
+              "operation_id": "50000000-0000-4000-8000-073001102001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 8
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 17
+              }
+            },
+            {
+              "id": "18c23583-890a-43d6-a60f-bbe212754fa9",
+              "operation_id": "50000000-0000-4000-8000-073001025001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "18e090c8-e790-401f-a820-b10e1c54db99",
+              "operation_id": "50000000-0000-4000-8000-073001066001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "193b7037-a40a-4a7e-83d5-886b322c09d0",
+              "operation_id": "50000000-0000-4000-8000-073001070001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "196b2aac-e342-427d-ab90-7829c6cc8d97",
+              "operation_id": "50000000-0000-4000-8000-073001017001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "19b2c18c-7ef6-4986-93d9-2d1d6325ab04",
+              "operation_id": "50000000-0000-4000-8000-073001037001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "1a790b4b-cc84-44ee-92a6-ac719be9f605",
+              "operation_id": "50000000-0000-4000-8000-073001077001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "1b433bf4-478a-4b05-9ee3-1edbf2073b5a",
+              "operation_id": "50000000-0000-4000-8000-073001034001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "1c3d4150-9653-473d-b3bd-0f64c27c498c",
+              "operation_id": "50000000-0000-4000-8000-073001113001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 8
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 17
+              }
+            },
+            {
+              "id": "1c8caf81-756e-4894-9d7d-c92e44b87040",
+              "operation_id": "50000000-0000-4000-8000-073001103001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 8
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 17
+              }
+            },
+            {
+              "id": "235672b2-c8d6-4088-9b56-1358bb95567d",
+              "operation_id": "50000000-0000-4000-8000-073001075001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "2acb00c6-7f85-4122-89fa-18e3d90f193e",
+              "operation_id": "50000000-0000-4000-8000-073001018001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "2c4bcd3c-d101-4147-9c57-f26251d3dc81",
+              "operation_id": "50000000-0000-4000-8000-073001118001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 8
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 17
+              }
+            },
+            {
+              "id": "2c667167-7d08-4a6f-84d5-9b61444a7f62",
+              "operation_id": "50000000-0000-4000-8000-073001006001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 6
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 15
+              }
+            },
+            {
+              "id": "309610cf-93a0-4f40-9269-7c665a8f923d",
+              "operation_id": "50000000-0000-4000-8000-073001062001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "351b884c-2d6a-4bbd-93eb-fd698edb5ec2",
+              "operation_id": "50000000-0000-4000-8000-073001067001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "35ddfc6c-9827-4b3c-ae60-f1e420a9c8da",
+              "operation_id": "50000000-0000-4000-8000-073001049001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "3b8a4fc5-21a2-4185-87c7-de6f3e153e3a",
+              "operation_id": "50000000-0000-4000-8000-073001013001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "431ae681-5122-4b87-827f-a7bcbe01d9b1",
+              "operation_id": "50000000-0000-4000-8000-073001068001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "43fa5e25-5260-484f-8a64-94d177f7a4b3",
+              "operation_id": "50000000-0000-4000-8000-073001081001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "444d0856-7608-4d09-8856-fc27af7db400",
+              "operation_id": "50000000-0000-4000-8000-073001041001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "449f9e51-d9d5-4a50-b628-a890d6158094",
+              "operation_id": "50000000-0000-4000-8000-073001056001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "46ec6cd7-d677-4bda-8508-c9784e25ab61",
+              "operation_id": "50000000-0000-4000-8000-073001084001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "49153dd3-9a6e-49b0-9726-0c0ad7a91c0f",
+              "operation_id": "50000000-0000-4000-8000-073001045001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "4a6fa66c-f90f-4e87-9fa8-0cd920cafb35",
+              "operation_id": "50000000-0000-4000-8000-073001093001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "4bc9aff1-b31c-4d84-8676-f548a0a502cb",
+              "operation_id": "50000000-0000-4000-8000-073001029001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "4e51339e-79ee-4ad0-b4c6-8da0f6e8d348",
+              "operation_id": "50000000-0000-4000-8000-073001031001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "4e8cc96d-b0f7-4c5d-a6a3-bdeb72b45f2b",
+              "operation_id": "50000000-0000-4000-8000-073001072001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "5265bd40-fbff-4c18-b873-da2db483bcbf",
+              "operation_id": "50000000-0000-4000-8000-073001007001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 6
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 15
+              }
+            },
+            {
+              "id": "5436b8cd-b3ee-4c05-ae12-5d3741536ed9",
+              "operation_id": "50000000-0000-4000-8000-073001038001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "55144c27-2ad5-48d6-a20d-7bfdcf46b3db",
+              "operation_id": "50000000-0000-4000-8000-073001048001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "57334b65-6f80-49d4-b13d-90737e242482",
+              "operation_id": "50000000-0000-4000-8000-073001095001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "5a5544f4-36f0-41aa-a8aa-3373e6e8dac5",
+              "operation_id": "50000000-0000-4000-8000-073001085001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "5c6754e4-e1bd-4186-86f3-46aae171ea5e",
+              "operation_id": "50000000-0000-4000-8000-073001010001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "5d717c96-9986-4257-9f7e-d137da6acae3",
+              "operation_id": "50000000-0000-4000-8000-073001080001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "5ea1e9de-6f58-47b5-b734-1508b708e32a",
+              "operation_id": "50000000-0000-4000-8000-073001060001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "5f53aa4a-1e04-4a3c-97a7-a43aa2699785",
+              "operation_id": "50000000-0000-4000-8000-073001043001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "6194227c-5609-4c45-9214-150553577911",
+              "operation_id": "50000000-0000-4000-8000-073001082001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "624c6bad-eac3-4f07-a0e7-1392acb3b0b0",
+              "operation_id": "50000000-0000-4000-8000-073001014001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "64a2bebe-e4b7-4440-86ba-8d6b945cfa68",
+              "operation_id": "50000000-0000-4000-8000-073001032001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            },
+            {
+              "id": "64ee32b1-7ddc-41c2-8ef0-23345e430019",
+              "operation_id": "50000000-0000-4000-8000-073001105001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 8
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 17
+              }
+            },
+            {
+              "id": "6512aa2e-d6db-42ea-8417-23f2b9f0af33",
+              "operation_id": "50000000-0000-4000-8000-073001098001",
+              "created_at": "2026-12-21T10:00:00.000-05:00",
+              "name": {
+                "omitted": true,
+                "codepoints": 19
+              },
+              "document": {
+                "omitted": true,
+                "codepoints": 7
+              },
+              "phone": {
+                "omitted": true,
+                "codepoints": 12
+              },
+              "email": {
+                "omitted": true,
+                "codepoints": 16
+              }
+            }
+          ],
+          "limit": 50,
+          "offset": 0,
+          "total": 120,
+          "as_of": "2026-12-21T10:00:00.000-05:00"
+        }
+      },
+      "elapsed_ms": 3.8937999999980093
+    },
+    {
+      "type": "fixture-order",
+      "kind": "customers",
+      "source": ".local\\qa_campaign\\fixtures-2026-12-22T18-43-37-859Z\\customers.json",
+      "before": {
+        "rings": 1,
+        "customers": 120,
+        "tariffs": 0,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 121,
+        "operations": 120
+      },
+      "after": {
+        "rings": 1,
+        "customers": 120,
+        "tariffs": 0,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 121,
+        "operations": 120
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "label": "HTTP de paginación/filtro",
+      "passed": true,
+      "actual": 200,
+      "expected": 200,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Total estático",
+      "passed": true,
+      "actual": 120,
+      "expected": 120,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Limit aplicado/default",
+      "passed": true,
+      "actual": 50,
+      "expected": 50,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Offset aplicado/default",
+      "passed": true,
+      "actual": 0,
+      "expected": 0,
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "Orden y contenido de página",
+      "passed": true,
+      "actual": [
+        "01d2596a-3c79-48c8-b7a2-363641e3af84",
+        "04ca259c-9848-44cb-bec6-137a11532bbb",
+        "059f24da-9f53-4806-afb7-84a119b6014d",
+        "0aecbefd-d9a5-49de-98a9-e815fbbedc32",
+        "0bde0260-72c5-43cd-93c1-4a6e20281bc4",
+        "1058248f-b32f-42db-9b0c-dfe1cea1758e",
+        "11787223-fe3c-4f05-bd8f-34c3b22324c9",
+        "178ecbff-7e87-4c6d-8e4d-1e84ee943483",
+        "1878863e-ca90-4696-95d8-0b2dac7613db",
+        "18c23583-890a-43d6-a60f-bbe212754fa9",
+        "18e090c8-e790-401f-a820-b10e1c54db99",
+        "193b7037-a40a-4a7e-83d5-886b322c09d0",
+        "196b2aac-e342-427d-ab90-7829c6cc8d97",
+        "19b2c18c-7ef6-4986-93d9-2d1d6325ab04",
+        "1a790b4b-cc84-44ee-92a6-ac719be9f605",
+        "1b433bf4-478a-4b05-9ee3-1edbf2073b5a",
+        "1c3d4150-9653-473d-b3bd-0f64c27c498c",
+        "1c8caf81-756e-4894-9d7d-c92e44b87040",
+        "235672b2-c8d6-4088-9b56-1358bb95567d",
+        "2acb00c6-7f85-4122-89fa-18e3d90f193e",
+        "2c4bcd3c-d101-4147-9c57-f26251d3dc81",
+        "2c667167-7d08-4a6f-84d5-9b61444a7f62",
+        "309610cf-93a0-4f40-9269-7c665a8f923d",
+        "351b884c-2d6a-4bbd-93eb-fd698edb5ec2",
+        "35ddfc6c-9827-4b3c-ae60-f1e420a9c8da",
+        "3b8a4fc5-21a2-4185-87c7-de6f3e153e3a",
+        "431ae681-5122-4b87-827f-a7bcbe01d9b1",
+        "43fa5e25-5260-484f-8a64-94d177f7a4b3",
+        "444d0856-7608-4d09-8856-fc27af7db400",
+        "449f9e51-d9d5-4a50-b628-a890d6158094",
+        "46ec6cd7-d677-4bda-8508-c9784e25ab61",
+        "49153dd3-9a6e-49b0-9726-0c0ad7a91c0f",
+        "4a6fa66c-f90f-4e87-9fa8-0cd920cafb35",
+        "4bc9aff1-b31c-4d84-8676-f548a0a502cb",
+        "4e51339e-79ee-4ad0-b4c6-8da0f6e8d348",
+        "4e8cc96d-b0f7-4c5d-a6a3-bdeb72b45f2b",
+        "5265bd40-fbff-4c18-b873-da2db483bcbf",
+        "5436b8cd-b3ee-4c05-ae12-5d3741536ed9",
+        "55144c27-2ad5-48d6-a20d-7bfdcf46b3db",
+        "57334b65-6f80-49d4-b13d-90737e242482",
+        "5a5544f4-36f0-41aa-a8aa-3373e6e8dac5",
+        "5c6754e4-e1bd-4186-86f3-46aae171ea5e",
+        "5d717c96-9986-4257-9f7e-d137da6acae3",
+        "5ea1e9de-6f58-47b5-b734-1508b708e32a",
+        "5f53aa4a-1e04-4a3c-97a7-a43aa2699785",
+        "6194227c-5609-4c45-9214-150553577911",
+        "624c6bad-eac3-4f07-a0e7-1392acb3b0b0",
+        "64a2bebe-e4b7-4440-86ba-8d6b945cfa68",
+        "64ee32b1-7ddc-41c2-8ef0-23345e430019",
+        "6512aa2e-d6db-42ea-8417-23f2b9f0af33"
+      ],
+      "expected": [
+        "01d2596a-3c79-48c8-b7a2-363641e3af84",
+        "04ca259c-9848-44cb-bec6-137a11532bbb",
+        "059f24da-9f53-4806-afb7-84a119b6014d",
+        "0aecbefd-d9a5-49de-98a9-e815fbbedc32",
+        "0bde0260-72c5-43cd-93c1-4a6e20281bc4",
+        "1058248f-b32f-42db-9b0c-dfe1cea1758e",
+        "11787223-fe3c-4f05-bd8f-34c3b22324c9",
+        "178ecbff-7e87-4c6d-8e4d-1e84ee943483",
+        "1878863e-ca90-4696-95d8-0b2dac7613db",
+        "18c23583-890a-43d6-a60f-bbe212754fa9",
+        "18e090c8-e790-401f-a820-b10e1c54db99",
+        "193b7037-a40a-4a7e-83d5-886b322c09d0",
+        "196b2aac-e342-427d-ab90-7829c6cc8d97",
+        "19b2c18c-7ef6-4986-93d9-2d1d6325ab04",
+        "1a790b4b-cc84-44ee-92a6-ac719be9f605",
+        "1b433bf4-478a-4b05-9ee3-1edbf2073b5a",
+        "1c3d4150-9653-473d-b3bd-0f64c27c498c",
+        "1c8caf81-756e-4894-9d7d-c92e44b87040",
+        "235672b2-c8d6-4088-9b56-1358bb95567d",
+        "2acb00c6-7f85-4122-89fa-18e3d90f193e",
+        "2c4bcd3c-d101-4147-9c57-f26251d3dc81",
+        "2c667167-7d08-4a6f-84d5-9b61444a7f62",
+        "309610cf-93a0-4f40-9269-7c665a8f923d",
+        "351b884c-2d6a-4bbd-93eb-fd698edb5ec2",
+        "35ddfc6c-9827-4b3c-ae60-f1e420a9c8da",
+        "3b8a4fc5-21a2-4185-87c7-de6f3e153e3a",
+        "431ae681-5122-4b87-827f-a7bcbe01d9b1",
+        "43fa5e25-5260-484f-8a64-94d177f7a4b3",
+        "444d0856-7608-4d09-8856-fc27af7db400",
+        "449f9e51-d9d5-4a50-b628-a890d6158094",
+        "46ec6cd7-d677-4bda-8508-c9784e25ab61",
+        "49153dd3-9a6e-49b0-9726-0c0ad7a91c0f",
+        "4a6fa66c-f90f-4e87-9fa8-0cd920cafb35",
+        "4bc9aff1-b31c-4d84-8676-f548a0a502cb",
+        "4e51339e-79ee-4ad0-b4c6-8da0f6e8d348",
+        "4e8cc96d-b0f7-4c5d-a6a3-bdeb72b45f2b",
+        "5265bd40-fbff-4c18-b873-da2db483bcbf",
+        "5436b8cd-b3ee-4c05-ae12-5d3741536ed9",
+        "55144c27-2ad5-48d6-a20d-7bfdcf46b3db",
+        "57334b65-6f80-49d4-b13d-90737e242482",
+        "5a5544f4-36f0-41aa-a8aa-3373e6e8dac5",
+        "5c6754e4-e1bd-4186-86f3-46aae171ea5e",
+        "5d717c96-9986-4257-9f7e-d137da6acae3",
+        "5ea1e9de-6f58-47b5-b734-1508b708e32a",
+        "5f53aa4a-1e04-4a3c-97a7-a43aa2699785",
+        "6194227c-5609-4c45-9214-150553577911",
+        "624c6bad-eac3-4f07-a0e7-1392acb3b0b0",
+        "64a2bebe-e4b7-4440-86ba-8d6b945cfa68",
+        "64ee32b1-7ddc-41c2-8ef0-23345e430019",
+        "6512aa2e-d6db-42ea-8417-23f2b9f0af33"
+      ],
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "as_of presente",
+      "passed": true,
+      "actual": "2026-12-21T10:00:00.000-05:00",
+      "expected": "RFC3339",
+      "severity_if_failed": "ALTA"
+    },
+    {
+      "label": "GET no modifica persistencia",
+      "passed": true,
+      "actual": {
+        "rings": 1,
+        "customers": 120,
+        "tariffs": 0,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 121,
+        "operations": 120
+      },
+      "expected": {
+        "rings": 1,
+        "customers": 120,
+        "tariffs": 0,
+        "reservations": 0,
+        "ledger": 0,
+        "sales": 0,
+        "settlements": 0,
+        "refunds": 0,
+        "events": 121,
+        "operations": 120
+      },
+      "severity_if_failed": "ALTA"
+    }
+  ],
+  "snapshots": [],
+  "server_log": "(node:4608) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nAurum local: http://127.0.0.1:62868 · QA habilitado\n",
+  "status": "PASSED"
+}
